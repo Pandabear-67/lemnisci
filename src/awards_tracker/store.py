@@ -15,7 +15,7 @@ def _path(table: str, season: int | None = None) -> Path:
     return config.NBA_DIR / table / f"{season}.parquet"
 
 
-def _replace(path: Path, write) -> None:
+def replace(path: Path, write) -> None:
     """Write beside the target then swap, so readers never see a partial file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -24,7 +24,7 @@ def _replace(path: Path, write) -> None:
 
 
 def write(df: pd.DataFrame, table: str, season: int | None = None) -> None:
-    _replace(_path(table, season), lambda p: df.to_parquet(p, index=False))
+    replace(_path(table, season), lambda p: df.to_parquet(p, index=False))
 
 
 def exists(table: str, season: int | None = None) -> bool:
@@ -45,7 +45,7 @@ def read(table: str, season: int | None = None) -> pd.DataFrame:
 
 def write_snapshot(df: pd.DataFrame, table: str, season: int, day: str) -> None:
     path = config.SNAPSHOT_DIR / table / str(season) / f"{day}.parquet"
-    _replace(path, lambda p: df.to_parquet(p, index=False))
+    replace(path, lambda p: df.to_parquet(p, index=False))
 
 
 def read_state() -> dict:
@@ -55,4 +55,4 @@ def read_state() -> dict:
 
 def write_state(state: dict) -> None:
     text = json.dumps(state, indent=2)
-    _replace(config.NBA_DIR / "state.json", lambda p: p.write_text(text))
+    replace(config.NBA_DIR / "state.json", lambda p: p.write_text(text))

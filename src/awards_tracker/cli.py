@@ -1,10 +1,10 @@
-"""Command line entry point: `awards backfill | refresh | votes | status`."""
+"""Command line entry point: `awards backfill | refresh | votes | build | status`."""
 
 import argparse
 import logging
 import sys
 
-from . import config, ingest, store, votes
+from . import config, features, ingest, store, votes
 from .client import FetchError
 
 
@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--force", action="store_true", help="fetch even if no new games")
 
     sub.add_parser("votes", help="rebuild award_votes.csv from saved award pages")
+    sub.add_parser("build", help="rebuild the feature table models use")
     sub.add_parser("status", help="show what is stored")
 
     args = parser.parse_args(argv)
@@ -31,12 +32,16 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest.backfill(args.first, args.last, args.force)
             print(f"Downloaded {count} season tables")
         elif args.command == "refresh":
-            ingest.refresh(args.season, args.force)
+            if ingest.refresh(args.season, args.force):
+                features.build()
         elif args.command == "votes":
             df = votes.build(config.AWARD_PAGES, store.read("players"))
             config.AWARD_VOTES.parent.mkdir(parents=True, exist_ok=True)
             df.to_csv(config.AWARD_VOTES, index=False, encoding="utf-8")
             print(f"Wrote {len(df)} rows to {config.AWARD_VOTES}")
+        elif args.command == "build":
+            df = features.build()
+            print(f"Wrote {len(df)} rows, {len(features.feature_columns(df))} features")
         else:
             status()
     except (FetchError, FileNotFoundError, ValueError) as exc:

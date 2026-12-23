@@ -13,7 +13,9 @@ Needs [uv](https://docs.astral.sh/uv/) and Python 3.10+.
 ```
 uv sync                     # add --extra notebooks for Jupyter and the ML libraries
 uv run awards backfill      # once: every season since 1990-91, several minutes
-uv run awards refresh       # any time: update the current season
+uv run awards votes         # once a year: award votes from saved pages
+uv run awards build         # after backfill or votes: the table models train on
+uv run awards refresh       # any time: update the current season and that table
 uv run awards status        # what is stored
 uv run pytest
 ```
@@ -38,6 +40,25 @@ A season is the year it ends in: `2027` is 2026-27. Tables join on `season`, `pl
 | `data/reference/award_votes.csv` | player per award: MVP, DPOY, ROY votes | 1991-2026 |
 | `data/snapshots/` | dated copies of the live tables, for race-over-time charts | live season |
 
+### Training table
+
+`data/features/player_seasons.parquet` combines the tables above into one cleaned row per player per season since 1997. All three awards use it, each with its own candidates and target:
+
+```python
+from awards_tracker import features
+
+mvp = features.training("mvp")               # past candidates, target `mvp_share`
+X = mvp[features.feature_columns(mvp)]
+pool = features.candidates("mvp")            # also includes the live season
+```
+
+- Stats are per game or rates, never totals, so partial and shortened seasons compare fairly.
+- `_z` columns are relative to that season's regular players.
+- Missing values are real gaps (defended shots before 2014, hustle before 2017) and are left empty.
+- Split train and test by season, never at random: players in a season compete for the same votes.
+
+### Source tables
+
 ```python
 from awards_tracker import store
 
@@ -50,7 +71,7 @@ live = store.read("player_seasons", 2027)    # one season
 ## Layout
 
 ```
-src/awards_tracker/   config, client, datasets, store, ingest, votes, cli
+src/awards_tracker/   config, client, datasets, store, ingest, votes, features, cli
 tests/
 notebooks/            the original MVP models; archive/ holds old preprocessing
 data/legacy/          Basketball-Reference CSVs those notebooks use
