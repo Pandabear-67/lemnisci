@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import config, features, ingest, predict, publish, store, votes, website, weekly
+from . import config, features, ingest, predict, publish, replay, store, votes, website, weekly
 from .client import FetchError
 
 
@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("votes", help="rebuild award_votes.csv from saved award pages")
     sub.add_parser("build", help="rebuild the feature table models use")
     sub.add_parser("train", help="once a year: refit and save the model")
+    sub.add_parser("replay", help="once a year: rebuild the track record from past seasons")
     sub.add_parser("predict", help="rank the current award races")
     p = sub.add_parser("weekly", help="refresh, then publish this week's ranking")
     p.add_argument("--force", action="store_true", help="publish again even if this week is done")
@@ -61,6 +62,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Wrote {len(df)} rows, {len(features.feature_columns(df))} features")
         elif args.command == "train":
             print(f"Saved the model, trained on votes through {predict.train()}")
+        elif args.command == "replay":
+            replay.download()
+            replay.save()
         elif args.command == "weekly":
             result = weekly.run(force=args.force)
             if result is not None:

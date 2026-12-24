@@ -7,7 +7,7 @@ from datetime import date
 import pandas as pd
 import requests
 
-from . import config, features, predict, store, weekly
+from . import config, features, predict, replay, store, weekly
 
 log = logging.getLogger(__name__)
 
@@ -18,13 +18,6 @@ HEADSHOT = "https://cdn.nba.com/headshots/nba/latest/1040x760/{}.png"
 # stats (2007-2026), players above 50% won 15 of 17 times, 20-50% about half the
 # time, 5-20% about 1 in 10, and below 5% (top ten only) about 1 in 80.
 LABELS = [(0.5, "Clear favorite"), (0.2, "Strong contender"), (0.05, "Contender"), (0, "Long shot")]
-
-# From a one-off check of 20 past seasons: how our ranking on Christmas Day turned out.
-CHRISTMAS = {
-    "mvp": {"seasons": 20, "won": 12, "top3": 17},
-    "dpoy": {"seasons": 20, "won": 6, "top3": 10},
-    "roy": {"seasons": 20, "won": 13, "top3": 17},
-}
 
 
 def _number(column, digits=1, scale=1, suffix="", signed=False):
@@ -116,7 +109,7 @@ def _movement(row) -> dict:
     return {"previous_rank": int(row.previous_rank)}
 
 
-def _award(award, ranked, live, model, history, record) -> dict:
+def _award(award, ranked, live, model, history) -> dict:
     pool = features.candidates(award, live).set_index("player_id")
     reasons = by_theme(model.contributions(pool))
     # Before the ballot limit: that is for matching votes, not for comparing players.
@@ -144,7 +137,7 @@ def _award(award, ranked, live, model, history, record) -> dict:
         ranks = week[week["award"] == award].set_index("player_id")["rank"].reindex(ids)
         weeks.append({"date": week["date"].iloc[0],
                       "ranks": [None if pd.isna(r) else int(r) for r in ranks]})
-    return {"players": players, "history": weeks, "christmas": CHRISTMAS[award], "record": record}
+    return {"players": players, "history": weeks}
 
 
 def save_photos(player_ids) -> None:
@@ -162,6 +155,20 @@ def save_photos(player_ids) -> None:
         store.replace(path, lambda p, image=reply.content: p.write_bytes(image))
 
 
+def track_record(record: list[dict], live: pd.DataFrame) -> dict:
+    """Past results at each point of the season, and the point this season has reached."""
+    played = live.groupby("team_id")["team_games"].first().mean() / predict.SEASON_GAMES
+    points = [{
+        "name": point["name"],
+        "awards": {award: {
+            "won": sum(s["winner_rank"] == 1 for s in seasons),
+            "top3": sum((s["winner_rank"] or 99) <= 3 for s in seasons),
+            "seasons": seasons,
+        } for award, seasons in point["awards"].items()},
+    } for point in record]
+    return {"now": replay.current_point(record, played), "points": points}
+
+
 def export() -> None:
     """Rebuild the file from this season's saved weekly rankings."""
     df = pd.read_parquet(config.FEATURES)
@@ -176,7 +183,8 @@ def export() -> None:
         "season": config.season_label(season),
         "through": latest["date"].iloc[0],
         "published": latest["published"].iloc[0],
-        "awards": {a: _award(a, latest[latest["award"] == a], live, models[a], history, record[a])
+        "record": track_record(record, live),
+        "awards": {a: _award(a, latest[latest["award"] == a], live, models[a], history)
                    for a in features.AWARDS},
     }
     save_photos({p["id"] for award in data["awards"].values() for p in award["players"]})

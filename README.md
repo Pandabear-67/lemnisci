@@ -19,6 +19,7 @@ uv run awards votes         # once a year: award votes from saved pages
 uv run awards build         # after backfill or votes: the table models train on
 uv run awards refresh       # any time: update the current season, that table and the predictions
 uv run awards predict       # rank the current MVP, DPOY and ROY races
+uv run awards replay        # once a year: rebuild the website's track record
 uv run awards weekly        # refresh, then publish this week's ranking with movement
 uv run awards status        # what is stored
 uv run pytest
@@ -96,6 +97,9 @@ uv run python -m http.server 8000 --directory site
 1. `awards refresh --force`, for the final stats
 2. Save the season's awards page in `data/raw/basketball_reference/mvp_votes/<season>.html`, then `awards votes`
 3. `awards build`, then `awards train`
+4. `awards replay`, which adds the season to the track record
+
+The track record replays every season since 2006-07 as it stood at Christmas, late January, late February, mid-March and the end, each with a model trained only on earlier seasons. The website shows the point the current season has reached. The model's settings were tuned on seasons up to 2016-17, so results for those are slightly flattering.
 
 ### Source tables
 
@@ -112,7 +116,7 @@ live = store.read("player_seasons", 2027)    # one season
 
 ```
 src/awards_tracker/   config, client, datasets, store, ingest, votes, features,
-                      models, evaluation, predict, weekly, website, publish, cli
+                      models, evaluation, predict, weekly, website, publish, replay, cli
 site/                 the website
 models/               the saved model and its track record
 notebooks/            01-03 build the current model; MVP_Model and model_training are the original

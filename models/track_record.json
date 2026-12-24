@@ -1,170 +1,1862 @@
-{
- "mvp": [
-  {
-   "season": "2017-18",
-   "pick": "James Harden",
-   "winner": "James Harden",
-   "winner_rank": 1
-  },
-  {
-   "season": "2018-19",
-   "pick": "James Harden",
-   "winner": "Giannis Antetokounmpo",
-   "winner_rank": 2
-  },
-  {
-   "season": "2019-20",
-   "pick": "Giannis Antetokounmpo",
-   "winner": "Giannis Antetokounmpo",
-   "winner_rank": 1
-  },
-  {
-   "season": "2020-21",
-   "pick": "Giannis Antetokounmpo",
-   "winner": "Nikola Jokić",
-   "winner_rank": 2
-  },
-  {
-   "season": "2021-22",
-   "pick": "Nikola Jokić",
-   "winner": "Nikola Jokić",
-   "winner_rank": 1
-  },
-  {
-   "season": "2022-23",
-   "pick": "Nikola Jokić",
-   "winner": "Joel Embiid",
-   "winner_rank": 2
-  },
-  {
-   "season": "2023-24",
-   "pick": "Nikola Jokić",
-   "winner": "Nikola Jokić",
-   "winner_rank": 1
-  },
-  {
-   "season": "2024-25",
-   "pick": "Shai Gilgeous-Alexander",
-   "winner": "Shai Gilgeous-Alexander",
-   "winner_rank": 1
-  },
-  {
-   "season": "2025-26",
-   "pick": "Nikola Jokić",
-   "winner": "Shai Gilgeous-Alexander",
-   "winner_rank": 2
+[
+ {
+  "played": 0.36,
+  "name": "Christmas",
+  "awards": {
+   "mvp": [
+    {
+     "season": "2006-07",
+     "winner": "Dirk Nowitzki",
+     "pick": "Steve Nash",
+     "winner_rank": 4
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kobe Bryant",
+     "pick": "Kevin Garnett",
+     "winner_rank": 5
+    },
+    {
+     "season": "2008-09",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Derrick Rose",
+     "pick": "LeBron James",
+     "winner_rank": 4
+    },
+    {
+     "season": "2011-12",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "LeBron James",
+     "pick": "Kevin Durant",
+     "winner_rank": 2
+    },
+    {
+     "season": "2013-14",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Stephen Curry",
+     "pick": "James Harden",
+     "winner_rank": 2
+    },
+    {
+     "season": "2015-16",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Russell Westbrook",
+     "pick": "Russell Westbrook",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "James Harden",
+     "pick": "James Harden",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Nikola Jokić",
+     "pick": "LeBron James",
+     "winner_rank": 3
+    },
+    {
+     "season": "2021-22",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Joel Embiid",
+     "pick": "Joel Embiid",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Nikola Jokić",
+     "pick": "Joel Embiid",
+     "winner_rank": 2
+    },
+    {
+     "season": "2024-25",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    }
+   ],
+   "dpoy": [
+    {
+     "season": "2006-07",
+     "winner": "Marcus Camby",
+     "pick": "Bruce Bowen",
+     "winner_rank": 11
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Garnett",
+     "pick": "Marcus Camby",
+     "winner_rank": 2
+    },
+    {
+     "season": "2008-09",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Dwight Howard",
+     "pick": "Josh Smith",
+     "winner_rank": 2
+    },
+    {
+     "season": "2011-12",
+     "winner": "Tyson Chandler",
+     "pick": "Dwight Howard",
+     "winner_rank": 16
+    },
+    {
+     "season": "2012-13",
+     "winner": "Marc Gasol",
+     "pick": "Serge Ibaka",
+     "winner_rank": 9
+    },
+    {
+     "season": "2013-14",
+     "winner": "Joakim Noah",
+     "pick": "Paul George",
+     "winner_rank": 41
+    },
+    {
+     "season": "2014-15",
+     "winner": "Kawhi Leonard",
+     "pick": "DeAndre Jordan",
+     "winner_rank": 14
+    },
+    {
+     "season": "2015-16",
+     "winner": "Kawhi Leonard",
+     "pick": "Draymond Green",
+     "winner_rank": 2
+    },
+    {
+     "season": "2016-17",
+     "winner": "Draymond Green",
+     "pick": "Draymond Green",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "Rudy Gobert",
+     "pick": "Draymond Green",
+     "winner_rank": 4
+    },
+    {
+     "season": "2018-19",
+     "winner": "Rudy Gobert",
+     "pick": "Anthony Davis",
+     "winner_rank": 4
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Marcus Smart",
+     "pick": "Rudy Gobert",
+     "winner_rank": 34
+    },
+    {
+     "season": "2022-23",
+     "winner": "Jaren Jackson Jr.",
+     "pick": "Anthony Davis",
+     "winner_rank": null
+    },
+    {
+     "season": "2023-24",
+     "winner": "Rudy Gobert",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 3
+    },
+    {
+     "season": "2024-25",
+     "winner": "Evan Mobley",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 10
+    },
+    {
+     "season": "2025-26",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    }
+   ],
+   "roy": [
+    {
+     "season": "2006-07",
+     "winner": "Brandon Roy",
+     "pick": "Adam Morrison",
+     "winner_rank": 2
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "Derrick Rose",
+     "pick": "O.J. Mayo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2009-10",
+     "winner": "Tyreke Evans",
+     "pick": "Brandon Jennings",
+     "winner_rank": 2
+    },
+    {
+     "season": "2010-11",
+     "winner": "Blake Griffin",
+     "pick": "Blake Griffin",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Kyrie Irving",
+     "pick": "Kyrie Irving",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "Damian Lillard",
+     "pick": "Damian Lillard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Michael Carter-Williams",
+     "pick": "Michael Carter-Williams",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Andrew Wiggins",
+     "pick": "Jabari Parker",
+     "winner_rank": 4
+    },
+    {
+     "season": "2015-16",
+     "winner": "Karl-Anthony Towns",
+     "pick": "Karl-Anthony Towns",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Malcolm Brogdon",
+     "pick": "Joel Embiid",
+     "winner_rank": 5
+    },
+    {
+     "season": "2017-18",
+     "winner": "Ben Simmons",
+     "pick": "Ben Simmons",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Luka Dončić",
+     "pick": "Luka Dončić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Ja Morant",
+     "pick": "Ja Morant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "LaMelo Ball",
+     "pick": "LaMelo Ball",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Scottie Barnes",
+     "pick": "Scottie Barnes",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Paolo Banchero",
+     "pick": "Paolo Banchero",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Victor Wembanyama",
+     "pick": "Chet Holmgren",
+     "winner_rank": 2
+    },
+    {
+     "season": "2024-25",
+     "winner": "Stephon Castle",
+     "pick": "Jared McCain",
+     "winner_rank": 4
+    },
+    {
+     "season": "2025-26",
+     "winner": "Cooper Flagg",
+     "pick": "Cooper Flagg",
+     "winner_rank": 1
+    }
+   ]
   }
- ],
- "dpoy": [
-  {
-   "season": "2017-18",
-   "pick": "Rudy Gobert",
-   "winner": "Rudy Gobert",
-   "winner_rank": 1
-  },
-  {
-   "season": "2018-19",
-   "pick": "Rudy Gobert",
-   "winner": "Rudy Gobert",
-   "winner_rank": 1
-  },
-  {
-   "season": "2019-20",
-   "pick": "Giannis Antetokounmpo",
-   "winner": "Giannis Antetokounmpo",
-   "winner_rank": 1
-  },
-  {
-   "season": "2020-21",
-   "pick": "Rudy Gobert",
-   "winner": "Rudy Gobert",
-   "winner_rank": 1
-  },
-  {
-   "season": "2021-22",
-   "pick": "Rudy Gobert",
-   "winner": "Marcus Smart",
-   "winner_rank": 18
-  },
-  {
-   "season": "2022-23",
-   "pick": "Jaren Jackson Jr.",
-   "winner": "Jaren Jackson Jr.",
-   "winner_rank": 1
-  },
-  {
-   "season": "2023-24",
-   "pick": "Rudy Gobert",
-   "winner": "Rudy Gobert",
-   "winner_rank": 1
-  },
-  {
-   "season": "2024-25",
-   "pick": "Victor Wembanyama",
-   "winner": "Evan Mobley",
-   "winner_rank": 8
-  },
-  {
-   "season": "2025-26",
-   "pick": "Victor Wembanyama",
-   "winner": "Victor Wembanyama",
-   "winner_rank": 1
+ },
+ {
+  "played": 0.55,
+  "name": "Late January",
+  "awards": {
+   "mvp": [
+    {
+     "season": "2006-07",
+     "winner": "Dirk Nowitzki",
+     "pick": "Steve Nash",
+     "winner_rank": 2
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kobe Bryant",
+     "pick": "Steve Nash",
+     "winner_rank": 4
+    },
+    {
+     "season": "2008-09",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Derrick Rose",
+     "pick": "LeBron James",
+     "winner_rank": 2
+    },
+    {
+     "season": "2011-12",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "LeBron James",
+     "pick": "Kevin Durant",
+     "winner_rank": 2
+    },
+    {
+     "season": "2013-14",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Russell Westbrook",
+     "pick": "Russell Westbrook",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "James Harden",
+     "pick": "James Harden",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "James Harden",
+     "winner_rank": 2
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Nikola Jokić",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 3
+    },
+    {
+     "season": "2021-22",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Joel Embiid",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    },
+    {
+     "season": "2023-24",
+     "winner": "Nikola Jokić",
+     "pick": "Joel Embiid",
+     "winner_rank": 2
+    },
+    {
+     "season": "2024-25",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    }
+   ],
+   "dpoy": [
+    {
+     "season": "2006-07",
+     "winner": "Marcus Camby",
+     "pick": "Shawn Marion",
+     "winner_rank": 10
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Garnett",
+     "pick": "Marcus Camby",
+     "winner_rank": 3
+    },
+    {
+     "season": "2008-09",
+     "winner": "Dwight Howard",
+     "pick": "LeBron James",
+     "winner_rank": 2
+    },
+    {
+     "season": "2009-10",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Dwight Howard",
+     "pick": "Josh Smith",
+     "winner_rank": 2
+    },
+    {
+     "season": "2011-12",
+     "winner": "Tyson Chandler",
+     "pick": "Dwight Howard",
+     "winner_rank": 6
+    },
+    {
+     "season": "2012-13",
+     "winner": "Marc Gasol",
+     "pick": "Serge Ibaka",
+     "winner_rank": 8
+    },
+    {
+     "season": "2013-14",
+     "winner": "Joakim Noah",
+     "pick": "Serge Ibaka",
+     "winner_rank": 7
+    },
+    {
+     "season": "2014-15",
+     "winner": "Kawhi Leonard",
+     "pick": "DeAndre Jordan",
+     "winner_rank": 15
+    },
+    {
+     "season": "2015-16",
+     "winner": "Kawhi Leonard",
+     "pick": "Draymond Green",
+     "winner_rank": 2
+    },
+    {
+     "season": "2016-17",
+     "winner": "Draymond Green",
+     "pick": "Draymond Green",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "Rudy Gobert",
+     "pick": "Draymond Green",
+     "winner_rank": null
+    },
+    {
+     "season": "2018-19",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Rudy Gobert",
+     "winner_rank": 3
+    },
+    {
+     "season": "2020-21",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Marcus Smart",
+     "pick": "Rudy Gobert",
+     "winner_rank": 30
+    },
+    {
+     "season": "2022-23",
+     "winner": "Jaren Jackson Jr.",
+     "pick": "Jaren Jackson Jr.",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Rudy Gobert",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 3
+    },
+    {
+     "season": "2024-25",
+     "winner": "Evan Mobley",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 16
+    },
+    {
+     "season": "2025-26",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    }
+   ],
+   "roy": [
+    {
+     "season": "2006-07",
+     "winner": "Brandon Roy",
+     "pick": "Brandon Roy",
+     "winner_rank": 1
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "Derrick Rose",
+     "pick": "O.J. Mayo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2009-10",
+     "winner": "Tyreke Evans",
+     "pick": "Brandon Jennings",
+     "winner_rank": 2
+    },
+    {
+     "season": "2010-11",
+     "winner": "Blake Griffin",
+     "pick": "Blake Griffin",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Kyrie Irving",
+     "pick": "Kyrie Irving",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "Damian Lillard",
+     "pick": "Damian Lillard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Michael Carter-Williams",
+     "pick": "Michael Carter-Williams",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Andrew Wiggins",
+     "pick": "Andrew Wiggins",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Karl-Anthony Towns",
+     "pick": "Karl-Anthony Towns",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Malcolm Brogdon",
+     "pick": "Joel Embiid",
+     "winner_rank": 2
+    },
+    {
+     "season": "2017-18",
+     "winner": "Ben Simmons",
+     "pick": "Ben Simmons",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Luka Dončić",
+     "pick": "Luka Dončić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Ja Morant",
+     "pick": "Ja Morant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "LaMelo Ball",
+     "pick": "LaMelo Ball",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Scottie Barnes",
+     "pick": "Evan Mobley",
+     "winner_rank": 2
+    },
+    {
+     "season": "2022-23",
+     "winner": "Paolo Banchero",
+     "pick": "Paolo Banchero",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Victor Wembanyama",
+     "pick": "Chet Holmgren",
+     "winner_rank": 2
+    },
+    {
+     "season": "2024-25",
+     "winner": "Stephon Castle",
+     "pick": "Jared McCain",
+     "winner_rank": 4
+    },
+    {
+     "season": "2025-26",
+     "winner": "Cooper Flagg",
+     "pick": "Cooper Flagg",
+     "winner_rank": 1
+    }
+   ]
   }
- ],
- "roy": [
-  {
-   "season": "2017-18",
-   "pick": "Ben Simmons",
-   "winner": "Ben Simmons",
-   "winner_rank": 1
-  },
-  {
-   "season": "2018-19",
-   "pick": "Luka Dončić",
-   "winner": "Luka Dončić",
-   "winner_rank": 1
-  },
-  {
-   "season": "2019-20",
-   "pick": "Ja Morant",
-   "winner": "Ja Morant",
-   "winner_rank": 1
-  },
-  {
-   "season": "2020-21",
-   "pick": "Anthony Edwards",
-   "winner": "LaMelo Ball",
-   "winner_rank": 2
-  },
-  {
-   "season": "2021-22",
-   "pick": "Scottie Barnes",
-   "winner": "Scottie Barnes",
-   "winner_rank": 1
-  },
-  {
-   "season": "2022-23",
-   "pick": "Paolo Banchero",
-   "winner": "Paolo Banchero",
-   "winner_rank": 1
-  },
-  {
-   "season": "2023-24",
-   "pick": "Victor Wembanyama",
-   "winner": "Victor Wembanyama",
-   "winner_rank": 1
-  },
-  {
-   "season": "2024-25",
-   "pick": "Stephon Castle",
-   "winner": "Stephon Castle",
-   "winner_rank": 1
-  },
-  {
-   "season": "2025-26",
-   "pick": "Kon Knueppel",
-   "winner": "Cooper Flagg",
-   "winner_rank": 2
+ },
+ {
+  "played": 0.7,
+  "name": "Late February",
+  "awards": {
+   "mvp": [
+    {
+     "season": "2006-07",
+     "winner": "Dirk Nowitzki",
+     "pick": "Steve Nash",
+     "winner_rank": 2
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kobe Bryant",
+     "pick": "Kobe Bryant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Derrick Rose",
+     "pick": "LeBron James",
+     "winner_rank": 4
+    },
+    {
+     "season": "2011-12",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Russell Westbrook",
+     "pick": "Russell Westbrook",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "James Harden",
+     "pick": "James Harden",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "James Harden",
+     "winner_rank": 2
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Nikola Jokić",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2021-22",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Joel Embiid",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    },
+    {
+     "season": "2023-24",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    }
+   ],
+   "dpoy": [
+    {
+     "season": "2006-07",
+     "winner": "Marcus Camby",
+     "pick": "Ben Wallace",
+     "winner_rank": 7
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Garnett",
+     "pick": "Marcus Camby",
+     "winner_rank": 5
+    },
+    {
+     "season": "2008-09",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Tyson Chandler",
+     "pick": "Dwight Howard",
+     "winner_rank": 4
+    },
+    {
+     "season": "2012-13",
+     "winner": "Marc Gasol",
+     "pick": "Serge Ibaka",
+     "winner_rank": 9
+    },
+    {
+     "season": "2013-14",
+     "winner": "Joakim Noah",
+     "pick": "DeAndre Jordan",
+     "winner_rank": 5
+    },
+    {
+     "season": "2014-15",
+     "winner": "Kawhi Leonard",
+     "pick": "DeAndre Jordan",
+     "winner_rank": 23
+    },
+    {
+     "season": "2015-16",
+     "winner": "Kawhi Leonard",
+     "pick": "Draymond Green",
+     "winner_rank": 2
+    },
+    {
+     "season": "2016-17",
+     "winner": "Draymond Green",
+     "pick": "Draymond Green",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Rudy Gobert",
+     "winner_rank": 2
+    },
+    {
+     "season": "2020-21",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Marcus Smart",
+     "pick": "Rudy Gobert",
+     "winner_rank": 13
+    },
+    {
+     "season": "2022-23",
+     "winner": "Jaren Jackson Jr.",
+     "pick": "Jaren Jackson Jr.",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Rudy Gobert",
+     "pick": "Brook Lopez",
+     "winner_rank": 2
+    },
+    {
+     "season": "2024-25",
+     "winner": "Evan Mobley",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 8
+    },
+    {
+     "season": "2025-26",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    }
+   ],
+   "roy": [
+    {
+     "season": "2006-07",
+     "winner": "Brandon Roy",
+     "pick": "Brandon Roy",
+     "winner_rank": 1
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "Derrick Rose",
+     "pick": "O.J. Mayo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2009-10",
+     "winner": "Tyreke Evans",
+     "pick": "Tyreke Evans",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Blake Griffin",
+     "pick": "Blake Griffin",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Kyrie Irving",
+     "pick": "Kyrie Irving",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "Damian Lillard",
+     "pick": "Damian Lillard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Michael Carter-Williams",
+     "pick": "Michael Carter-Williams",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Andrew Wiggins",
+     "pick": "Andrew Wiggins",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Karl-Anthony Towns",
+     "pick": "Karl-Anthony Towns",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Malcolm Brogdon",
+     "pick": "Joel Embiid",
+     "winner_rank": 3
+    },
+    {
+     "season": "2017-18",
+     "winner": "Ben Simmons",
+     "pick": "Ben Simmons",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Luka Dončić",
+     "pick": "Luka Dončić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Ja Morant",
+     "pick": "Ja Morant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "LaMelo Ball",
+     "pick": "LaMelo Ball",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Scottie Barnes",
+     "pick": "Evan Mobley",
+     "winner_rank": 2
+    },
+    {
+     "season": "2022-23",
+     "winner": "Paolo Banchero",
+     "pick": "Paolo Banchero",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Victor Wembanyama",
+     "pick": "Chet Holmgren",
+     "winner_rank": 2
+    },
+    {
+     "season": "2024-25",
+     "winner": "Stephon Castle",
+     "pick": "Jared McCain",
+     "winner_rank": 3
+    },
+    {
+     "season": "2025-26",
+     "winner": "Cooper Flagg",
+     "pick": "Kon Knueppel",
+     "winner_rank": 2
+    }
+   ]
   }
- ]
-}
+ },
+ {
+  "played": 0.8,
+  "name": "Mid-March",
+  "awards": {
+   "mvp": [
+    {
+     "season": "2006-07",
+     "winner": "Dirk Nowitzki",
+     "pick": "Dirk Nowitzki",
+     "winner_rank": 1
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kobe Bryant",
+     "pick": "LeBron James",
+     "winner_rank": 2
+    },
+    {
+     "season": "2008-09",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Derrick Rose",
+     "pick": "LeBron James",
+     "winner_rank": 2
+    },
+    {
+     "season": "2011-12",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Russell Westbrook",
+     "pick": "Russell Westbrook",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "James Harden",
+     "pick": "James Harden",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "James Harden",
+     "winner_rank": 2
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Nikola Jokić",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2021-22",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Joel Embiid",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    },
+    {
+     "season": "2023-24",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    }
+   ],
+   "dpoy": [
+    {
+     "season": "2006-07",
+     "winner": "Marcus Camby",
+     "pick": "Ben Wallace",
+     "winner_rank": 6
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Garnett",
+     "pick": "Marcus Camby",
+     "winner_rank": 4
+    },
+    {
+     "season": "2008-09",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Tyson Chandler",
+     "pick": "Dwight Howard",
+     "winner_rank": 2
+    },
+    {
+     "season": "2012-13",
+     "winner": "Marc Gasol",
+     "pick": "Serge Ibaka",
+     "winner_rank": 7
+    },
+    {
+     "season": "2013-14",
+     "winner": "Joakim Noah",
+     "pick": "DeAndre Jordan",
+     "winner_rank": 2
+    },
+    {
+     "season": "2014-15",
+     "winner": "Kawhi Leonard",
+     "pick": "Draymond Green",
+     "winner_rank": 12
+    },
+    {
+     "season": "2015-16",
+     "winner": "Kawhi Leonard",
+     "pick": "Draymond Green",
+     "winner_rank": 2
+    },
+    {
+     "season": "2016-17",
+     "winner": "Draymond Green",
+     "pick": "Draymond Green",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Marcus Smart",
+     "pick": "Rudy Gobert",
+     "winner_rank": 17
+    },
+    {
+     "season": "2022-23",
+     "winner": "Jaren Jackson Jr.",
+     "pick": "Jaren Jackson Jr.",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Evan Mobley",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 8
+    },
+    {
+     "season": "2025-26",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    }
+   ],
+   "roy": [
+    {
+     "season": "2006-07",
+     "winner": "Brandon Roy",
+     "pick": "Brandon Roy",
+     "winner_rank": 1
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "Derrick Rose",
+     "pick": "O.J. Mayo",
+     "winner_rank": 3
+    },
+    {
+     "season": "2009-10",
+     "winner": "Tyreke Evans",
+     "pick": "Tyreke Evans",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Blake Griffin",
+     "pick": "Blake Griffin",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Kyrie Irving",
+     "pick": "Kyrie Irving",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "Damian Lillard",
+     "pick": "Damian Lillard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Michael Carter-Williams",
+     "pick": "Michael Carter-Williams",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Andrew Wiggins",
+     "pick": "Andrew Wiggins",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Karl-Anthony Towns",
+     "pick": "Karl-Anthony Towns",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Malcolm Brogdon",
+     "pick": "Joel Embiid",
+     "winner_rank": 3
+    },
+    {
+     "season": "2017-18",
+     "winner": "Ben Simmons",
+     "pick": "Ben Simmons",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Luka Dončić",
+     "pick": "Luka Dončić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Ja Morant",
+     "pick": "Ja Morant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "LaMelo Ball",
+     "pick": "LaMelo Ball",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Scottie Barnes",
+     "pick": "Evan Mobley",
+     "winner_rank": 2
+    },
+    {
+     "season": "2022-23",
+     "winner": "Paolo Banchero",
+     "pick": "Paolo Banchero",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Stephon Castle",
+     "pick": "Stephon Castle",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Cooper Flagg",
+     "pick": "Kon Knueppel",
+     "winner_rank": 2
+    }
+   ]
+  }
+ },
+ {
+  "played": 1.0,
+  "name": "Season's end",
+  "awards": {
+   "mvp": [
+    {
+     "season": "2006-07",
+     "winner": "Dirk Nowitzki",
+     "pick": "Steve Nash",
+     "winner_rank": 2
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kobe Bryant",
+     "pick": "Kobe Bryant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Derrick Rose",
+     "pick": "LeBron James",
+     "winner_rank": 2
+    },
+    {
+     "season": "2011-12",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "LeBron James",
+     "pick": "LeBron James",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Stephen Curry",
+     "pick": "Stephen Curry",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Russell Westbrook",
+     "pick": "Russell Westbrook",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "James Harden",
+     "pick": "James Harden",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "James Harden",
+     "winner_rank": 2
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Nikola Jokić",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2021-22",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Joel Embiid",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    },
+    {
+     "season": "2023-24",
+     "winner": "Nikola Jokić",
+     "pick": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Shai Gilgeous-Alexander",
+     "pick": "Nikola Jokić",
+     "winner_rank": 2
+    }
+   ],
+   "dpoy": [
+    {
+     "season": "2006-07",
+     "winner": "Marcus Camby",
+     "pick": "Ben Wallace",
+     "winner_rank": 5
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Garnett",
+     "pick": "Marcus Camby",
+     "winner_rank": 5
+    },
+    {
+     "season": "2008-09",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Dwight Howard",
+     "pick": "Dwight Howard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Tyson Chandler",
+     "pick": "Dwight Howard",
+     "winner_rank": 3
+    },
+    {
+     "season": "2012-13",
+     "winner": "Marc Gasol",
+     "pick": "Serge Ibaka",
+     "winner_rank": 5
+    },
+    {
+     "season": "2013-14",
+     "winner": "Joakim Noah",
+     "pick": "Joakim Noah",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Kawhi Leonard",
+     "pick": "DeAndre Jordan",
+     "winner_rank": 4
+    },
+    {
+     "season": "2015-16",
+     "winner": "Kawhi Leonard",
+     "pick": "Draymond Green",
+     "winner_rank": 3
+    },
+    {
+     "season": "2016-17",
+     "winner": "Draymond Green",
+     "pick": "Draymond Green",
+     "winner_rank": 1
+    },
+    {
+     "season": "2017-18",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Giannis Antetokounmpo",
+     "pick": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "winner": "Marcus Smart",
+     "pick": "Rudy Gobert",
+     "winner_rank": 18
+    },
+    {
+     "season": "2022-23",
+     "winner": "Jaren Jackson Jr.",
+     "pick": "Jaren Jackson Jr.",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Rudy Gobert",
+     "pick": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Evan Mobley",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 8
+    },
+    {
+     "season": "2025-26",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    }
+   ],
+   "roy": [
+    {
+     "season": "2006-07",
+     "winner": "Brandon Roy",
+     "pick": "Brandon Roy",
+     "winner_rank": 1
+    },
+    {
+     "season": "2007-08",
+     "winner": "Kevin Durant",
+     "pick": "Kevin Durant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2008-09",
+     "winner": "Derrick Rose",
+     "pick": "Derrick Rose",
+     "winner_rank": 1
+    },
+    {
+     "season": "2009-10",
+     "winner": "Tyreke Evans",
+     "pick": "Tyreke Evans",
+     "winner_rank": 1
+    },
+    {
+     "season": "2010-11",
+     "winner": "Blake Griffin",
+     "pick": "Blake Griffin",
+     "winner_rank": 1
+    },
+    {
+     "season": "2011-12",
+     "winner": "Kyrie Irving",
+     "pick": "Kyrie Irving",
+     "winner_rank": 1
+    },
+    {
+     "season": "2012-13",
+     "winner": "Damian Lillard",
+     "pick": "Damian Lillard",
+     "winner_rank": 1
+    },
+    {
+     "season": "2013-14",
+     "winner": "Michael Carter-Williams",
+     "pick": "Michael Carter-Williams",
+     "winner_rank": 1
+    },
+    {
+     "season": "2014-15",
+     "winner": "Andrew Wiggins",
+     "pick": "Andrew Wiggins",
+     "winner_rank": 1
+    },
+    {
+     "season": "2015-16",
+     "winner": "Karl-Anthony Towns",
+     "pick": "Karl-Anthony Towns",
+     "winner_rank": 1
+    },
+    {
+     "season": "2016-17",
+     "winner": "Malcolm Brogdon",
+     "pick": "Joel Embiid",
+     "winner_rank": 3
+    },
+    {
+     "season": "2017-18",
+     "winner": "Ben Simmons",
+     "pick": "Ben Simmons",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "winner": "Luka Dončić",
+     "pick": "Luka Dončić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "winner": "Ja Morant",
+     "pick": "Ja Morant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "winner": "LaMelo Ball",
+     "pick": "Anthony Edwards",
+     "winner_rank": 2
+    },
+    {
+     "season": "2021-22",
+     "winner": "Scottie Barnes",
+     "pick": "Scottie Barnes",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "winner": "Paolo Banchero",
+     "pick": "Paolo Banchero",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "winner": "Victor Wembanyama",
+     "pick": "Victor Wembanyama",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "winner": "Stephon Castle",
+     "pick": "Stephon Castle",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "winner": "Cooper Flagg",
+     "pick": "Kon Knueppel",
+     "winner_rank": 2
+    }
+   ]
+  }
+ }
+]

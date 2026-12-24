@@ -21,8 +21,8 @@ def test_themes_keep_the_total():
     assert themes.sum(axis=1)[0] == pytest.approx(parts.sum(axis=1)[0])
 
 
-def test_every_award_has_stats_and_a_record():
-    assert set(website.STATS) == set(website.CHRISTMAS) == set(features.AWARDS)
+def test_every_award_has_stats():
+    assert set(website.STATS) == set(features.AWARDS)
 
 
 def test_a_failed_photo_does_not_stop_the_update(monkeypatch, tmp_path):

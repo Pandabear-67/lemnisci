@@ -246,21 +246,31 @@ function chart(award) {
     : "This is the first weekly ranking. The lines start with the next Sunday update.";
 }
 
-function trust(awards) {
-  const early = Math.min(...Object.values(awards).map((a) => a.christmas.won / a.christmas.seasons));
-  $("trust-grid").append(...Object.entries(awards).map(([key, award]) => {
-    const { won, seasons, top3 } = award.christmas, hits = award.record.filter((r) => r.winner_rank === 1).length;
-    const weakest = won / seasons === early;
-    const rows = [...award.record].reverse().map((r) => el("tr", "", el("td", "", r.season), el("td", "", r.pick),
-      el("td", "", r.winner_rank === 1 ? "✓ Won" : `✗ ${r.winner} won (we had them ${r.winner_rank}${ordinal(r.winner_rank)})`)));
+/** What the leaders were called at each point: "Christmas leaders", "Final picks". */
+const leaders = (point) => (point.name === "Season's end" ? "Final picks" : point.name + " leaders");
+
+function trust(record) {
+  const now = record.points[record.now];
+  const wins = Object.values(now.awards).map((a) => a.won), fewest = Math.min(...wins);
+  const alone = wins.filter((won) => won === fewest).length === 1;
+  const total = now.awards.mvp.seasons.length;
+  $("trust-lead").textContent = `We replayed the past ${total} seasons to see how often the player ranked first went on to win. ` +
+    "The big numbers are for this point in the season, and they change as it goes on.";
+  $("trust-grid").append(...Object.entries(now.awards).map(([key, { won, top3, seasons }]) => {
+    const growth = record.points.map((point, i) => {
+      const count = point.awards[key].won, bar = el("i");
+      bar.style.width = (count / total) * 100 + "%";
+      return el("li", i === record.now ? "now" : "", el("span", "", point.name), el("span", "track", bar), el("b", "", String(count)));
+    });
+    const rows = [...seasons].reverse().map((r) => el("tr", "", el("td", "", r.season), el("td", "", r.pick),
+      el("td", "", r.winner_rank === 1 ? "✓ Won" : `✗ ${r.winner} won (${r.winner_rank ? "we had them " + r.winner_rank + ordinal(r.winner_rank) : "not in our list yet"})`)));
     return el("article", "record",
       el("h3", "", AWARDS[key].name),
-      el("span", "badge" + (weakest ? "" : " blank"), "Least reliable early on"),
-      el("div", "big", `${won} of ${seasons}`),
-      el("div", "pips", ...Array.from({ length: seasons }, (_, i) => el("i", i < won ? "on" : ""))),
-      el("p", "", el("b", "", "Christmas leaders who won the award. "), `The winner was in our top three in ${top3} of ${seasons} seasons.`),
-      el("div", "full", el("p", "", el("b", "", `With full-season stats: ${hits} of ${award.record.length}. `), "Each season was predicted using only the seasons before it."),
-        el("details", "", el("summary", "", "See every season"), el("div", "scroll",
+      el("span", "badge" + (alone && won === fewest ? "" : " blank"), "Least reliable right now"),
+      el("div", "big", `${won} of ${total}`),
+      el("p", "", el("b", "", `${leaders(now)} who won the award. `), `The winner was in our top three in ${top3} of ${total} seasons.`),
+      el("div", "full", el("p", "", el("b", "", "How it changes through the season")), el("ol", "growth", ...growth),
+        el("details", "", el("summary", "", `${now.name}: see every season`), el("div", "scroll",
           el("table", "", el("thead", "", el("tr", "", el("th", "", "Season"), el("th", "", "Our pick"), el("th", "", "Result"))), el("tbody", "", ...rows))))));
   }));
 }
@@ -275,7 +285,7 @@ function start(data) {
   $("status").textContent = `${data.season} season, games through ${longDay(data.through)}. Updated every Sunday.`;
   $("rows").append(...Object.entries(data.awards).map(([key, award]) => row(key, award)));
   $("race").hidden = $("trust").hidden = false;
-  trust(data.awards);
+  trust(data.record);
 
   let shown = "mvp";
   const draw = () => chart(data.awards[shown]);

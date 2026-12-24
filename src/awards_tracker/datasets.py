@@ -4,6 +4,8 @@ Every table has lower-case columns and an integer `season`. Player stats are
 season totals, so rates can be derived exactly; percentages are 0-1 fractions.
 """
 
+from datetime import date
+
 import pandas as pd
 from nba_api.stats.endpoints import (
     leaguedashplayerstats,
@@ -68,7 +70,14 @@ def _with_season(df: pd.DataFrame, season: int) -> pd.DataFrame:
     return df
 
 
-def _player_stats(season: int, measure: str = "Base", experience: str = "") -> pd.DataFrame:
+def _through(day: date | None) -> str:
+    """The API's end-date filter; empty means the whole season."""
+    return day.strftime("%m/%d/%Y") if day else ""
+
+
+def _player_stats(
+    season: int, measure: str = "Base", experience: str = "", through: date | None = None
+) -> pd.DataFrame:
     return _lower(
         fetch(
             leaguedashplayerstats.LeagueDashPlayerStats,
@@ -76,6 +85,7 @@ def _player_stats(season: int, measure: str = "Base", experience: str = "") -> p
             measure_type_detailed_defense=measure,
             per_mode_detailed="Totals",
             player_experience_nullable=experience,
+            date_to_nullable=_through(through),
         )
     )
 
@@ -91,12 +101,12 @@ def combine_player_stats(base, advanced, defense, rookies) -> pd.DataFrame:
     return df.assign(is_rookie=df["player_id"].isin(rookies["player_id"]))
 
 
-def player_seasons(season: int) -> pd.DataFrame:
+def player_seasons(season: int, through: date | None = None) -> pd.DataFrame:
     df = combine_player_stats(
-        _player_stats(season),
-        _player_stats(season, "Advanced"),
-        _player_stats(season, "Defense"),
-        _player_stats(season, experience="Rookie"),
+        _player_stats(season, through=through),
+        _player_stats(season, "Advanced", through=through),
+        _player_stats(season, "Defense", through=through),
+        _player_stats(season, experience="Rookie", through=through),
     )
     return _with_season(df, season)
 
@@ -120,13 +130,14 @@ def standings(season: int) -> pd.DataFrame:
     return _with_season(df[list(STANDINGS)].rename(columns=STANDINGS), season)
 
 
-def team_seasons(season: int) -> pd.DataFrame:
+def team_seasons(season: int, through: date | None = None) -> pd.DataFrame:
     df = _lower(
         fetch(
             leaguedashteamstats.LeagueDashTeamStats,
             season=season_label(season),
             measure_type_detailed_defense="Advanced",
             per_mode_detailed="Totals",
+            date_to_nullable=_through(through),
         )
     )
     return _with_season(df[TEAM], season)
@@ -149,7 +160,7 @@ def combine_split_players(df: pd.DataFrame) -> pd.DataFrame:
     return out.rename(columns={"close_def_person_id": "player_id"})
 
 
-def player_defended_shots(season: int) -> pd.DataFrame:
+def player_defended_shots(season: int, through: date | None = None) -> pd.DataFrame:
     """How opponents shot against each player versus how they normally shoot."""
     df = _lower(
         fetch(
@@ -157,17 +168,19 @@ def player_defended_shots(season: int) -> pd.DataFrame:
             season=season_label(season),
             defense_category="Overall",
             per_mode_simple="Totals",
+            date_to_nullable=_through(through),
         )
     )
     return _with_season(combine_split_players(df), season)
 
 
-def player_hustle(season: int) -> pd.DataFrame:
+def player_hustle(season: int, through: date | None = None) -> pd.DataFrame:
     df = _lower(
         fetch(
             leaguehustlestatsplayer.LeagueHustleStatsPlayer,
             season=season_label(season),
             per_mode_time="Totals",
+            date_to_nullable=_through(through),
         )
     ).rename(columns={"g": "gp"})
     df = df[["player_id", "player_name", "gp", "min", *HUSTLE, *HUSTLE_FROM_2018]].copy()
