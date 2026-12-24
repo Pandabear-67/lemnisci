@@ -70,6 +70,9 @@ class Scaled(Model):
 
     def scale(self, df, fit=False):
         x = self.inputs(df)
+        if fit:
+            self.columns = list(x.columns)
+        x = x[self.columns]  # same stats in the same order as in training, or an error
         if "draft_number" in x:
             x["draft_number"] = x["draft_number"].fillna(UNDRAFTED)
         if fit:

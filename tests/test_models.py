@@ -80,3 +80,14 @@ def test_shares_respect_the_ballot():
     assert np.argsort(-limited).tolist() == [1, 2, 0, 3]
     possible = np.array([0.4, 0.3, 0.2, 0.1])
     np.testing.assert_allclose(predict.limit_to_ballot(possible, ballot), possible)
+
+
+def test_model_uses_training_columns_in_order_and_rejects_missing_ones():
+    rng = np.random.default_rng(0)
+    df = pd.DataFrame(rng.normal(size=(40, 3)), columns=["a", "b", "c"]).assign(season=np.repeat([1, 2], 20))
+    votes = pd.Series(models.softmax_by_group(df["a"].to_numpy(), np.repeat([0, 1], 20)))
+    model = models.Linear("dpoy", features="all", l2=0.1).fit(df, votes)
+    shuffled = df[["season", "c", "a", "b"]].assign(extra=1.0)
+    np.testing.assert_allclose(model.predict(shuffled), model.predict(df))
+    with pytest.raises(KeyError):
+        model.predict(df.drop(columns="b"))
