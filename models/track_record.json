@@ -1,0 +1,170 @@
+{
+ "mvp": [
+  {
+   "season": "2017-18",
+   "pick": "James Harden",
+   "winner": "James Harden",
+   "winner_rank": 1
+  },
+  {
+   "season": "2018-19",
+   "pick": "James Harden",
+   "winner": "Giannis Antetokounmpo",
+   "winner_rank": 2
+  },
+  {
+   "season": "2019-20",
+   "pick": "Giannis Antetokounmpo",
+   "winner": "Giannis Antetokounmpo",
+   "winner_rank": 1
+  },
+  {
+   "season": "2020-21",
+   "pick": "Giannis Antetokounmpo",
+   "winner": "Nikola Jokić",
+   "winner_rank": 2
+  },
+  {
+   "season": "2021-22",
+   "pick": "Nikola Jokić",
+   "winner": "Nikola Jokić",
+   "winner_rank": 1
+  },
+  {
+   "season": "2022-23",
+   "pick": "Nikola Jokić",
+   "winner": "Joel Embiid",
+   "winner_rank": 2
+  },
+  {
+   "season": "2023-24",
+   "pick": "Nikola Jokić",
+   "winner": "Nikola Jokić",
+   "winner_rank": 1
+  },
+  {
+   "season": "2024-25",
+   "pick": "Shai Gilgeous-Alexander",
+   "winner": "Shai Gilgeous-Alexander",
+   "winner_rank": 1
+  },
+  {
+   "season": "2025-26",
+   "pick": "Nikola Jokić",
+   "winner": "Shai Gilgeous-Alexander",
+   "winner_rank": 2
+  }
+ ],
+ "dpoy": [
+  {
+   "season": "2017-18",
+   "pick": "Rudy Gobert",
+   "winner": "Rudy Gobert",
+   "winner_rank": 1
+  },
+  {
+   "season": "2018-19",
+   "pick": "Rudy Gobert",
+   "winner": "Rudy Gobert",
+   "winner_rank": 1
+  },
+  {
+   "season": "2019-20",
+   "pick": "Giannis Antetokounmpo",
+   "winner": "Giannis Antetokounmpo",
+   "winner_rank": 1
+  },
+  {
+   "season": "2020-21",
+   "pick": "Rudy Gobert",
+   "winner": "Rudy Gobert",
+   "winner_rank": 1
+  },
+  {
+   "season": "2021-22",
+   "pick": "Rudy Gobert",
+   "winner": "Marcus Smart",
+   "winner_rank": 18
+  },
+  {
+   "season": "2022-23",
+   "pick": "Jaren Jackson Jr.",
+   "winner": "Jaren Jackson Jr.",
+   "winner_rank": 1
+  },
+  {
+   "season": "2023-24",
+   "pick": "Rudy Gobert",
+   "winner": "Rudy Gobert",
+   "winner_rank": 1
+  },
+  {
+   "season": "2024-25",
+   "pick": "Victor Wembanyama",
+   "winner": "Evan Mobley",
+   "winner_rank": 8
+  },
+  {
+   "season": "2025-26",
+   "pick": "Victor Wembanyama",
+   "winner": "Victor Wembanyama",
+   "winner_rank": 1
+  }
+ ],
+ "roy": [
+  {
+   "season": "2017-18",
+   "pick": "Ben Simmons",
+   "winner": "Ben Simmons",
+   "winner_rank": 1
+  },
+  {
+   "season": "2018-19",
+   "pick": "Luka Dončić",
+   "winner": "Luka Dončić",
+   "winner_rank": 1
+  },
+  {
+   "season": "2019-20",
+   "pick": "Ja Morant",
+   "winner": "Ja Morant",
+   "winner_rank": 1
+  },
+  {
+   "season": "2020-21",
+   "pick": "Anthony Edwards",
+   "winner": "LaMelo Ball",
+   "winner_rank": 2
+  },
+  {
+   "season": "2021-22",
+   "pick": "Scottie Barnes",
+   "winner": "Scottie Barnes",
+   "winner_rank": 1
+  },
+  {
+   "season": "2022-23",
+   "pick": "Paolo Banchero",
+   "winner": "Paolo Banchero",
+   "winner_rank": 1
+  },
+  {
+   "season": "2023-24",
+   "pick": "Victor Wembanyama",
+   "winner": "Victor Wembanyama",
+   "winner_rank": 1
+  },
+  {
+   "season": "2024-25",
+   "pick": "Stephon Castle",
+   "winner": "Stephon Castle",
+   "winner_rank": 1
+  },
+  {
+   "season": "2025-26",
+   "pick": "Kon Knueppel",
+   "winner": "Cooper Flagg",
+   "winner_rank": 2
+  }
+ ]
+}

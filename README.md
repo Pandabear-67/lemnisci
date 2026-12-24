@@ -81,6 +81,14 @@ powershell -ExecutionPolicy Bypass -File scripts/schedule_weekly.ps1
 
 Rankings are saved in `data/rankings/<season>/`, one file a week, with each player's rank and share from the week before. The log is `data/logs/weekly.log`.
 
+### Website
+
+`site/` is a plain static site with no build step. Each weekly run rewrites `site/data/rankings.json` and saves any missing player photo in `site/photos/`. To rebuild those files by hand, run `awards site`. To view it locally:
+
+```
+uv run python -m http.server 8000 --directory site
+```
+
 ### Once a year, after the awards are announced
 
 1. `awards refresh --force`, for the final stats

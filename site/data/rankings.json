@@ -1,0 +1,1036 @@
+{
+ "season": "2026-27",
+ "through": "2026-12-22",
+ "published": "2026-12-23",
+ "awards": {
+  "mvp": {
+   "max_share": 0.3846,
+   "players": [
+    {
+     "id": 1641705,
+     "name": "Victor Wembanyama",
+     "team": "SAS",
+     "rank": 1,
+     "share": 0.3846,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "31.9"
+      },
+      {
+       "label": "RPG",
+       "value": "12.5"
+      },
+      {
+       "label": "APG",
+       "value": "3.1"
+      },
+      {
+       "label": "True shooting",
+       "value": "62.6%"
+      },
+      {
+       "label": "Net rating",
+       "value": "+21.6"
+      },
+      {
+       "label": "Team wins",
+       "value": "80.6%"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "All-around production",
+       "detail": "25.1% player impact estimate",
+       "weight": 1.807
+      },
+      {
+       "label": "On-court results",
+       "detail": "team +21.6 per 100 possessions with them on court",
+       "weight": 1.179
+      },
+      {
+       "label": "Scoring",
+       "detail": "31.9 points a game",
+       "weight": 1.171
+      }
+     ]
+    },
+    {
+     "id": 1629029,
+     "name": "Luka Dončić",
+     "team": "LAL",
+     "rank": 2,
+     "share": 0.2692,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "36.5"
+      },
+      {
+       "label": "RPG",
+       "value": "6.7"
+      },
+      {
+       "label": "APG",
+       "value": "7.8"
+      },
+      {
+       "label": "True shooting",
+       "value": "60.9%"
+      },
+      {
+       "label": "Net rating",
+       "value": "+12.4"
+      },
+      {
+       "label": "Team wins",
+       "value": "79.3%"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "36.5 points a game",
+       "weight": 1.518
+      },
+      {
+       "label": "Offensive workload",
+       "detail": "uses 39% of team plays",
+       "weight": 1.218
+      },
+      {
+       "label": "All-around production",
+       "detail": "19.2% player impact estimate",
+       "weight": 1.033
+      }
+     ]
+    },
+    {
+     "id": 203507,
+     "name": "Giannis Antetokounmpo",
+     "team": "MIA",
+     "rank": 3,
+     "share": 0.0514,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "27.4"
+      },
+      {
+       "label": "RPG",
+       "value": "12.7"
+      },
+      {
+       "label": "APG",
+       "value": "5.3"
+      },
+      {
+       "label": "True shooting",
+       "value": "62.9%"
+      },
+      {
+       "label": "Net rating",
+       "value": "+5.5"
+      },
+      {
+       "label": "Team wins",
+       "value": "69.0%"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "All-around production",
+       "detail": "20.4% player impact estimate",
+       "weight": 1.19
+      },
+      {
+       "label": "Scoring",
+       "detail": "27.4 points a game",
+       "weight": 0.838
+      },
+      {
+       "label": "Team success",
+       "detail": "team wins 69% of games",
+       "weight": 0.682
+      }
+     ]
+    },
+    {
+     "id": 1628369,
+     "name": "Jayson Tatum",
+     "team": "BOS",
+     "rank": 4,
+     "share": 0.0447,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "27.7"
+      },
+      {
+       "label": "RPG",
+       "value": "7.2"
+      },
+      {
+       "label": "APG",
+       "value": "6.9"
+      },
+      {
+       "label": "True shooting",
+       "value": "57.6%"
+      },
+      {
+       "label": "Net rating",
+       "value": "+10.8"
+      },
+      {
+       "label": "Team wins",
+       "value": "72.4%"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "27.7 points a game",
+       "weight": 0.862
+      },
+      {
+       "label": "All-around production",
+       "detail": "17.8% player impact estimate",
+       "weight": 0.849
+      },
+      {
+       "label": "Team success",
+       "detail": "team wins 72% of games",
+       "weight": 0.814
+      }
+     ]
+    },
+    {
+     "id": 1642843,
+     "name": "Cooper Flagg",
+     "team": "DAL",
+     "rank": 5,
+     "share": 0.0386,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "26.7"
+      },
+      {
+       "label": "RPG",
+       "value": "6.9"
+      },
+      {
+       "label": "APG",
+       "value": "7.7"
+      },
+      {
+       "label": "True shooting",
+       "value": "60.8%"
+      },
+      {
+       "label": "Net rating",
+       "value": "+7.0"
+      },
+      {
+       "label": "Team wins",
+       "value": "60.7%"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "All-around production",
+       "detail": "18.1% player impact estimate",
+       "weight": 0.888
+      },
+      {
+       "label": "Scoring",
+       "detail": "26.7 points a game",
+       "weight": 0.786
+      },
+      {
+       "label": "Playmaking",
+       "detail": "7.7 assists a game",
+       "weight": 0.642
+      }
+     ]
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-22",
+     "shares": [
+      0.3846,
+      0.2692,
+      0.0514,
+      0.0447,
+      0.0386
+     ]
+    }
+   ],
+   "christmas": {
+    "seasons": 20,
+    "won": 12,
+    "top3": 17
+   },
+   "record": [
+    {
+     "season": "2017-18",
+     "pick": "James Harden",
+     "winner": "James Harden",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "pick": "James Harden",
+     "winner": "Giannis Antetokounmpo",
+     "winner_rank": 2
+    },
+    {
+     "season": "2019-20",
+     "pick": "Giannis Antetokounmpo",
+     "winner": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "pick": "Giannis Antetokounmpo",
+     "winner": "Nikola Jokić",
+     "winner_rank": 2
+    },
+    {
+     "season": "2021-22",
+     "pick": "Nikola Jokić",
+     "winner": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "pick": "Nikola Jokić",
+     "winner": "Joel Embiid",
+     "winner_rank": 2
+    },
+    {
+     "season": "2023-24",
+     "pick": "Nikola Jokić",
+     "winner": "Nikola Jokić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "pick": "Shai Gilgeous-Alexander",
+     "winner": "Shai Gilgeous-Alexander",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "pick": "Nikola Jokić",
+     "winner": "Shai Gilgeous-Alexander",
+     "winner_rank": 2
+    }
+   ]
+  },
+  "dpoy": {
+   "max_share": 0.5556,
+   "players": [
+    {
+     "id": 1641705,
+     "name": "Victor Wembanyama",
+     "team": "SAS",
+     "rank": 1,
+     "share": 0.5556,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "Blocks per game",
+       "value": "3.8"
+      },
+      {
+       "label": "Steals per game",
+       "value": "1.3"
+      },
+      {
+       "label": "RPG",
+       "value": "12.5"
+      },
+      {
+       "label": "Deflections per game",
+       "value": "3.0"
+      },
+      {
+       "label": "Shots contested per game",
+       "value": "11.5"
+      },
+      {
+       "label": "Defensive rating",
+       "value": "98.4"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Shot blocking",
+       "detail": "3.8 blocks a game",
+       "weight": 4.272
+      },
+      {
+       "label": "Defensive impact",
+       "detail": "allows 8.5 fewer points per 100 possessions than the team overall",
+       "weight": 3.146
+      },
+      {
+       "label": "Team success",
+       "detail": "team wins 81% of games",
+       "weight": 0.91
+      }
+     ]
+    },
+    {
+     "id": 1630700,
+     "name": "Dyson Daniels",
+     "team": "ATL",
+     "rank": 2,
+     "share": 0.2058,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "Blocks per game",
+       "value": "0.4"
+      },
+      {
+       "label": "Steals per game",
+       "value": "2.9"
+      },
+      {
+       "label": "RPG",
+       "value": "8.3"
+      },
+      {
+       "label": "Deflections per game",
+       "value": "5.8"
+      },
+      {
+       "label": "Shots contested per game",
+       "value": "5.2"
+      },
+      {
+       "label": "Defensive rating",
+       "value": "103.1"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Steals and deflections",
+       "detail": "2.9 steals a game",
+       "weight": 4.104
+      },
+      {
+       "label": "Defensive impact",
+       "detail": "allows 7.2 fewer points per 100 possessions than the team overall",
+       "weight": 1.828
+      },
+      {
+       "label": "Playing time",
+       "detail": "32.5 minutes a game, 28 games",
+       "weight": 0.783
+      }
+     ]
+    },
+    {
+     "id": 1631117,
+     "name": "Walker Kessler",
+     "team": "LAL",
+     "rank": 3,
+     "share": 0.0522,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "Blocks per game",
+       "value": "2.2"
+      },
+      {
+       "label": "Steals per game",
+       "value": "1.0"
+      },
+      {
+       "label": "RPG",
+       "value": "11.4"
+      },
+      {
+       "label": "Deflections per game",
+       "value": "1.8"
+      },
+      {
+       "label": "Shots contested per game",
+       "value": "12.6"
+      },
+      {
+       "label": "Defensive rating",
+       "value": "109.0"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Shot blocking",
+       "detail": "2.2 blocks a game",
+       "weight": 2.588
+      },
+      {
+       "label": "Defensive impact",
+       "detail": "allows 3.1 fewer points per 100 possessions than the team overall",
+       "weight": 0.969
+      },
+      {
+       "label": "Playing time",
+       "detail": "32.1 minutes a game, 28 games",
+       "weight": 0.785
+      }
+     ]
+    },
+    {
+     "id": 1641709,
+     "name": "Ausar Thompson",
+     "team": "DET",
+     "rank": 4,
+     "share": 0.0196,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "Blocks per game",
+       "value": "1.1"
+      },
+      {
+       "label": "Steals per game",
+       "value": "1.5"
+      },
+      {
+       "label": "RPG",
+       "value": "8.5"
+      },
+      {
+       "label": "Deflections per game",
+       "value": "3.9"
+      },
+      {
+       "label": "Shots contested per game",
+       "value": "5.4"
+      },
+      {
+       "label": "Defensive rating",
+       "value": "109.6"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Steals and deflections",
+       "detail": "1.5 steals a game",
+       "weight": 1.38
+      },
+      {
+       "label": "Shot blocking",
+       "detail": "1.1 blocks a game",
+       "weight": 0.914
+      },
+      {
+       "label": "Defensive impact",
+       "detail": "allows 0.7 fewer points per 100 possessions than the team overall",
+       "weight": 0.875
+      }
+     ]
+    },
+    {
+     "id": 1642843,
+     "name": "Cooper Flagg",
+     "team": "DAL",
+     "rank": 5,
+     "share": 0.0165,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "Blocks per game",
+       "value": "1.0"
+      },
+      {
+       "label": "Steals per game",
+       "value": "2.1"
+      },
+      {
+       "label": "RPG",
+       "value": "6.9"
+      },
+      {
+       "label": "Deflections per game",
+       "value": "3.9"
+      },
+      {
+       "label": "Shots contested per game",
+       "value": "4.9"
+      },
+      {
+       "label": "Defensive rating",
+       "value": "109.9"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Steals and deflections",
+       "detail": "2.1 steals a game",
+       "weight": 2.45
+      },
+      {
+       "label": "Playing time",
+       "detail": "35.1 minutes a game, 27 games",
+       "weight": 0.838
+      },
+      {
+       "label": "Shot blocking",
+       "detail": "1.0 blocks a game",
+       "weight": 0.683
+      }
+     ]
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-22",
+     "shares": [
+      0.5556,
+      0.2058,
+      0.0522,
+      0.0196,
+      0.0165
+     ]
+    }
+   ],
+   "christmas": {
+    "seasons": 20,
+    "won": 6,
+    "top3": 10
+   },
+   "record": [
+    {
+     "season": "2017-18",
+     "pick": "Rudy Gobert",
+     "winner": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "pick": "Rudy Gobert",
+     "winner": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "pick": "Giannis Antetokounmpo",
+     "winner": "Giannis Antetokounmpo",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "pick": "Rudy Gobert",
+     "winner": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2021-22",
+     "pick": "Rudy Gobert",
+     "winner": "Marcus Smart",
+     "winner_rank": 18
+    },
+    {
+     "season": "2022-23",
+     "pick": "Jaren Jackson Jr.",
+     "winner": "Jaren Jackson Jr.",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "pick": "Rudy Gobert",
+     "winner": "Rudy Gobert",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "pick": "Victor Wembanyama",
+     "winner": "Evan Mobley",
+     "winner_rank": 8
+    },
+    {
+     "season": "2025-26",
+     "pick": "Victor Wembanyama",
+     "winner": "Victor Wembanyama",
+     "winner_rank": 1
+    }
+   ]
+  },
+  "roy": {
+   "max_share": 0.5556,
+   "players": [
+    {
+     "id": 1643411,
+     "name": "Darius Acuff Jr.",
+     "team": "SAC",
+     "rank": 1,
+     "share": 0.377,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "24.5"
+      },
+      {
+       "label": "RPG",
+       "value": "3.5"
+      },
+      {
+       "label": "APG",
+       "value": "7.1"
+      },
+      {
+       "label": "True shooting",
+       "value": "49.9%"
+      },
+      {
+       "label": "Minutes per game",
+       "value": "36.5"
+      },
+      {
+       "label": "Games played",
+       "value": "28"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "24.5 points a game",
+       "weight": 3.389
+      },
+      {
+       "label": "Playing time",
+       "detail": "36.5 minutes a game, 28 games",
+       "weight": 1.265
+      },
+      {
+       "label": "Playmaking",
+       "detail": "7.1 assists a game",
+       "weight": 1.099
+      }
+     ]
+    },
+    {
+     "id": 1643409,
+     "name": "Cameron Boozer",
+     "team": "MEM",
+     "rank": 2,
+     "share": 0.2599,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "16.2"
+      },
+      {
+       "label": "RPG",
+       "value": "9.0"
+      },
+      {
+       "label": "APG",
+       "value": "5.1"
+      },
+      {
+       "label": "True shooting",
+       "value": "54.7%"
+      },
+      {
+       "label": "Minutes per game",
+       "value": "30.2"
+      },
+      {
+       "label": "Games played",
+       "value": "17"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "16.2 points a game",
+       "weight": 1.83
+      },
+      {
+       "label": "Playmaking",
+       "detail": "5.1 assists a game",
+       "weight": 0.656
+      },
+      {
+       "label": "Rebounding",
+       "detail": "9.0 rebounds a game",
+       "weight": 0.632
+      }
+     ]
+    },
+    {
+     "id": 1642865,
+     "name": "Yaxel Lendeborg",
+     "team": "GSW",
+     "rank": 3,
+     "share": 0.1411,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "18.6"
+      },
+      {
+       "label": "RPG",
+       "value": "7.1"
+      },
+      {
+       "label": "APG",
+       "value": "4.1"
+      },
+      {
+       "label": "True shooting",
+       "value": "55.9%"
+      },
+      {
+       "label": "Minutes per game",
+       "value": "32.0"
+      },
+      {
+       "label": "Games played",
+       "value": "29"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "18.6 points a game",
+       "weight": 2.203
+      },
+      {
+       "label": "Playing time",
+       "detail": "32.0 minutes a game, 29 games",
+       "weight": 1.115
+      },
+      {
+       "label": "Playmaking",
+       "detail": "4.1 assists a game",
+       "weight": 0.577
+      }
+     ]
+    },
+    {
+     "id": 1643407,
+     "name": "AJ Dybantsa",
+     "team": "WAS",
+     "rank": 4,
+     "share": 0.0808,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "17.1"
+      },
+      {
+       "label": "RPG",
+       "value": "7.4"
+      },
+      {
+       "label": "APG",
+       "value": "3.2"
+      },
+      {
+       "label": "True shooting",
+       "value": "50.9%"
+      },
+      {
+       "label": "Minutes per game",
+       "value": "34.6"
+      },
+      {
+       "label": "Games played",
+       "value": "26"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "17.1 points a game",
+       "weight": 1.977
+      },
+      {
+       "label": "Playing time",
+       "detail": "34.6 minutes a game, 26 games",
+       "weight": 1.034
+      },
+      {
+       "label": "Rebounding",
+       "detail": "7.4 rebounds a game",
+       "weight": 0.509
+      }
+     ]
+    },
+    {
+     "id": 1643410,
+     "name": "Caleb Wilson",
+     "team": "CHI",
+     "rank": 5,
+     "share": 0.0411,
+     "previous_rank": null,
+     "previous_share": null,
+     "can_reach_65": true,
+     "stats": [
+      {
+       "label": "PPG",
+       "value": "18.9"
+      },
+      {
+       "label": "RPG",
+       "value": "6.2"
+      },
+      {
+       "label": "APG",
+       "value": "1.9"
+      },
+      {
+       "label": "True shooting",
+       "value": "52.5%"
+      },
+      {
+       "label": "Minutes per game",
+       "value": "30.8"
+      },
+      {
+       "label": "Games played",
+       "value": "10"
+      }
+     ],
+     "reasons": [
+      {
+       "label": "Scoring",
+       "detail": "18.9 points a game",
+       "weight": 2.325
+      },
+      {
+       "label": "Rebounding",
+       "detail": "6.2 rebounds a game",
+       "weight": 0.374
+      },
+      {
+       "label": "Steals and deflections",
+       "detail": "1.8 steals a game",
+       "weight": 0.304
+      }
+     ]
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-22",
+     "shares": [
+      0.377,
+      0.2599,
+      0.1411,
+      0.0808,
+      0.0411
+     ]
+    }
+   ],
+   "christmas": {
+    "seasons": 20,
+    "won": 13,
+    "top3": 17
+   },
+   "record": [
+    {
+     "season": "2017-18",
+     "pick": "Ben Simmons",
+     "winner": "Ben Simmons",
+     "winner_rank": 1
+    },
+    {
+     "season": "2018-19",
+     "pick": "Luka Dončić",
+     "winner": "Luka Dončić",
+     "winner_rank": 1
+    },
+    {
+     "season": "2019-20",
+     "pick": "Ja Morant",
+     "winner": "Ja Morant",
+     "winner_rank": 1
+    },
+    {
+     "season": "2020-21",
+     "pick": "Anthony Edwards",
+     "winner": "LaMelo Ball",
+     "winner_rank": 2
+    },
+    {
+     "season": "2021-22",
+     "pick": "Scottie Barnes",
+     "winner": "Scottie Barnes",
+     "winner_rank": 1
+    },
+    {
+     "season": "2022-23",
+     "pick": "Paolo Banchero",
+     "winner": "Paolo Banchero",
+     "winner_rank": 1
+    },
+    {
+     "season": "2023-24",
+     "pick": "Victor Wembanyama",
+     "winner": "Victor Wembanyama",
+     "winner_rank": 1
+    },
+    {
+     "season": "2024-25",
+     "pick": "Stephon Castle",
+     "winner": "Stephon Castle",
+     "winner_rank": 1
+    },
+    {
+     "season": "2025-26",
+     "pick": "Kon Knueppel",
+     "winner": "Cooper Flagg",
+     "winner_rank": 2
+    }
+   ]
+  }
+ }
+}

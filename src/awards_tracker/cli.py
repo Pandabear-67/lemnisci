@@ -1,4 +1,4 @@
-"""Command line entry point: `awards backfill | refresh | votes | build | train | predict | weekly | status`."""
+"""Command line entry point: `awards backfill | refresh | votes | build | train | predict | weekly | site | status`."""
 
 import argparse
 import logging
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import config, features, ingest, predict, store, votes, weekly
+from . import config, features, ingest, predict, store, votes, website, weekly
 from .client import FetchError
 
 
@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("predict", help="rank the current award races")
     p = sub.add_parser("weekly", help="refresh, then publish this week's ranking")
     p.add_argument("--force", action="store_true", help="publish again even if this week is done")
+    sub.add_parser("site", help="rebuild the website's data file")
     sub.add_parser("status", help="show what is stored")
 
     args = parser.parse_args(argv)
@@ -62,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
             result = weekly.run(force=args.force)
             if result is not None:
                 show(result)
+            if result is not None or not website.is_current():
+                website.export()
+        elif args.command == "site":
+            website.export()
         elif args.command == "predict":
             show(predict.run())
         else:

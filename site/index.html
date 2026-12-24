@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award Watch: NBA MVP, DPOY and ROTY races</title>
+<meta name="description" content="Weekly predictions for the NBA's MVP, Defensive Player of the Year and Rookie of the Year.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0b'/><circle cx='16' cy='16' r='11' fill='%23ff7a1a'/><path d='M16 5v22M5 16h22M8 8q8 8 0 16M24 8q-8 8 0 16' stroke='%230b0b0b' stroke-width='1.6' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Award Watch</a>
+  <nav aria-label="Sections">
+    <a href="#mvp">MVP</a><a href="#dpoy">DPOY</a><a href="#roy">ROTY</a><a href="#race">The race</a><a href="#trust">Track record</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="MVP leader"></section>
+  <p id="status" role="status">Loading this week's rankings…</p>
+  <div id="rows"></div>
+
+  <section class="deep" id="race" hidden>
+    <div class="deep-head">
+      <h2>Inside the race</h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Choose an award"></div>
+    </div>
+    <div class="deep-grid">
+      <div>
+        <h3>The race over time</h3>
+        <p class="note" id="chart-note"></p>
+        <div class="chart" id="chart"></div>
+        <details><summary>Show as a table</summary><div class="scroll" id="chart-table"></div></details>
+      </div>
+      <div>
+        <h3>Why they're ranked there</h3>
+        <p class="note">The three things helping each player most in the model. Longer bars help more.</p>
+        <ol class="why" id="why"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" id="trust" hidden>
+    <h2>How much to trust it</h2>
+    <p class="lead">We replayed past seasons to see how often the player ranked first went on to win. Early rankings are a guess, and they get better as the season goes on.</p>
+    <div class="trust-grid" id="trust-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>What the percentages mean.</strong> They are each player's predicted share of all voting points, not the chance of winning. Voters rank several players, so even a unanimous MVP gets only 38.5% of the points, and a unanimous DPOY or ROTY 55.6%.</p>
+  <p>Rankings come from a statistical model of past award votes. Stats and player photos: NBA.com. This is an independent fan project, not affiliated with or endorsed by the NBA.</p>
+</footer>
+
+<div class="pop" id="pop" hidden></div>
+<dialog class="sheet" id="sheet" aria-label="Player details"></dialog>
+<noscript>This page needs JavaScript to show the rankings.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

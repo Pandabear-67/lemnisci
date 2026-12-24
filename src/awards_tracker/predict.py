@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, features, store
+from .evaluation import VALIDATION
 from .models import Linear
 
 SETTINGS = {
@@ -35,7 +36,29 @@ def train() -> int:
     through = int(features.training("mvp", df)["season"].max())
     text = json.dumps({"trained_through": through, "models": models}, indent=1)
     store.replace(config.MODEL, lambda p: p.write_text(text, encoding="utf-8"))
+    record = json.dumps(track_record(df), ensure_ascii=False, indent=1)
+    store.replace(config.TRACK_RECORD, lambda p: p.write_text(record, encoding="utf-8"))
     return through
+
+
+def track_record(df: pd.DataFrame) -> dict[str, list[dict]]:
+    """Our final pick against the real winner, using a model of earlier seasons only.
+
+    Starts at the validation seasons: the settings were tuned on the ones before.
+    """
+    record = {}
+    for award in features.AWARDS:
+        voted, target = features.training(award, df), f"{award}_points_pct"
+        record[award] = []
+        for season in range(min(VALIDATION), int(voted["season"].max()) + 1):
+            now = voted[voted["season"] == season]
+            model = fit(award, df[df["season"] < season])
+            order = now.iloc[np.argsort(-model.predict(now), kind="stable")].reset_index()
+            winner = int(order[target].idxmax())
+            record[award].append({
+                "season": config.season_label(season), "pick": order["player_name"][0],
+                "winner": order["player_name"][winner], "winner_rank": winner + 1})
+    return record
 
 
 def load() -> dict[str, Linear]:
