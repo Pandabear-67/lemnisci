@@ -75,7 +75,7 @@ The final model is a linear model that predicts each candidate's share of the vo
 
 The model is not retrained during the season. It is saved in `models/linear.json`, and each week it ranks players on their season so far.
 
-`scripts/schedule_weekly.ps1` registers a Windows task that runs `awards weekly` every Sunday at 9:00, retries every two hours if NBA.com is down, and catches up if the PC was off:
+`scripts/schedule_weekly.ps1` registers a Windows task that runs `awards weekly --push` every Sunday at 9:00, retries every two hours if NBA.com or GitHub is down, and catches up if the PC was off:
 
 ```
 powershell -ExecutionPolicy Bypass -File scripts/schedule_weekly.ps1
@@ -85,7 +85,7 @@ Rankings are saved in `data/rankings/<season>/`, one file a week, with each play
 
 ### Website
 
-`site/` is a plain static site with no build step. Each weekly run rewrites `site/data/rankings.json` and saves any missing player photo in `site/photos/`. To rebuild those files by hand, run `awards site`. To view it locally:
+`site/` is a plain static site with no build step. Each weekly run rewrites `site/data/rankings.json` and saves any missing player photo in `site/photos/`. With `--push`, it also commits just those files to `master` on GitHub, and Vercel updates the site from there. Other work in the folder is never sent. To rebuild the files by hand, run `awards site`. To view it locally:
 
 ```
 uv run python -m http.server 8000 --directory site
@@ -112,7 +112,7 @@ live = store.read("player_seasons", 2027)    # one season
 
 ```
 src/awards_tracker/   config, client, datasets, store, ingest, votes, features,
-                      models, evaluation, predict, weekly, website, cli
+                      models, evaluation, predict, weekly, website, publish, cli
 site/                 the website
 models/               the saved model and its track record
 notebooks/            01-03 build the current model; MVP_Model and model_training are the original

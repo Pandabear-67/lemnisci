@@ -3,11 +3,12 @@
 import argparse
 import logging
 import sys
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
-from . import config, features, ingest, predict, store, votes, website, weekly
+from . import config, features, ingest, predict, publish, store, votes, website, weekly
 from .client import FetchError
 
 
@@ -31,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("predict", help="rank the current award races")
     p = sub.add_parser("weekly", help="refresh, then publish this week's ranking")
     p.add_argument("--force", action="store_true", help="publish again even if this week is done")
+    p.add_argument("--push", action="store_true", help="also send the website's files to GitHub")
     sub.add_parser("site", help="rebuild the website's data file")
     sub.add_parser("status", help="show what is stored")
 
@@ -65,13 +67,15 @@ def main(argv: list[str] | None = None) -> int:
                 show(result)
             if result is not None or not website.is_current():
                 website.export()
+            if args.push and config.SITE_DATA.exists():
+                publish.push_site(f"Weekly rankings, {date.today():%B} {date.today().day}")
         elif args.command == "site":
             website.export()
         elif args.command == "predict":
             show(predict.run())
         else:
             status()
-    except (FetchError, FileNotFoundError, ValueError) as exc:
+    except (FetchError, publish.PublishError, FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
