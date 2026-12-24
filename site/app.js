@@ -138,12 +138,7 @@ function hero(data) {
   const award = data.awards.mvp, leader = award.players[0];
   const stat = (label) => leader.stats.find((s) => s.label === label)?.value;
   const button = (text, href, className) => { const a = el("a", className, text); a.href = href; return a; };
-  const picture = photo(leader);
-  const ball = svg("svg", { class: "ball", viewBox: "0 0 200 200", "aria-hidden": "true" });
-  ball.append(svg("circle", { cx: 100, cy: 100, r: 100 }),
-    svg("path", { d: "M100 0V200M0 100H200M30 28Q92 100 30 172M170 28Q108 100 170 172" }));
-  picture.prepend(ball);
-  $("hero").append(picture, el("div", "hero-text",
+  $("hero").append(photo(leader), el("div", "hero-text",
     el("p", "kicker", "Leading the MVP race"),
     el("h1", leader.name.split(/[\s-]/).some((word) => word.length > 11) ? "long" : "", leader.name),
     el("p", "line", `${stat("PPG")} points, ${stat("RPG")} rebounds and ${stat("APG")} assists a game for the ${teamName(leader.team)}. ` +

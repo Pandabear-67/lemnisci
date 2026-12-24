@@ -1,10 +1,12 @@
-# NBA Awards Tracker
+# Lemnisci: NBA awards tracker
 
 Predicts the NBA award races (MVP, DPOY, ROY) and updates them every Sunday.
 
 1. **Data:** live and historical stats from the NBA's stats API
 2. **Models:** one per award, trained on every vote since 1997
-3. **Website:** Award Watch, in `site/`, shows the top five for each award
+3. **Website:** in `site/`, shows the top five for each award
+
+The name comes from the ribbons given to victors in ancient Rome.
 
 ## Setup
 
