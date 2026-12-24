@@ -13,6 +13,7 @@ NBA_DIR = DATA / "nba"
 SNAPSHOT_DIR = DATA / "snapshots"
 AWARD_PAGES = DATA / "raw" / "basketball_reference" / "mvp_votes"
 FEATURES = DATA / "features" / "player_seasons.parquet"
+PREDICTIONS = DATA / "predictions"
 AWARD_VOTES = DATA / "reference" / "award_votes.csv"
 
 FIRST_SEASON = 1991  # game logs and standings

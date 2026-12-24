@@ -1,10 +1,10 @@
-"""Command line entry point: `awards backfill | refresh | votes | build | status`."""
+"""Command line entry point: `awards backfill | refresh | votes | build | predict | status`."""
 
 import argparse
 import logging
 import sys
 
-from . import config, features, ingest, store, votes
+from . import config, features, ingest, predict, store, votes
 from .client import FetchError
 
 
@@ -23,9 +23,12 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("votes", help="rebuild award_votes.csv from saved award pages")
     sub.add_parser("build", help="rebuild the feature table models use")
+    sub.add_parser("predict", help="rank the current award races")
     sub.add_parser("status", help="show what is stored")
 
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes cannot print 'Dončić' otherwise
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     try:
         if args.command == "backfill":
@@ -34,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "refresh":
             if ingest.refresh(args.season, args.force):
                 features.build()
+                predict.run()
         elif args.command == "votes":
             df = votes.build(config.AWARD_PAGES, store.read("players"))
             config.AWARD_VOTES.parent.mkdir(parents=True, exist_ok=True)
@@ -42,12 +46,22 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build":
             df = features.build()
             print(f"Wrote {len(df)} rows, {len(features.feature_columns(df))} features")
+        elif args.command == "predict":
+            show(predict.run())
         else:
             status()
     except (FetchError, FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0
+
+
+def show(result) -> None:
+    for award, rows in result.groupby("award", sort=False):
+        print(f"\n{award.upper()} race, games through {rows['date'].iloc[0]}")
+        for row in rows.head(10).itertuples():
+            warning = "" if row.can_reach_65 else "  (cannot reach 65 games)"
+            print(f"{row.rank:3} {row.player_name:26} {row.team_abbreviation} {row.vote_share:6.1%}{warning}")
 
 
 def status() -> None:

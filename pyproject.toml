@@ -10,10 +10,12 @@ dependencies = [
     "pyarrow>=16",
     "requests>=2.31",
     "lxml>=5",
+    "scipy>=1.13",
 ]
 
 [project.optional-dependencies]
 notebooks = ["jupyter", "scikit-learn", "xgboost", "matplotlib", "seaborn"]
+modeling = ["scikit-learn", "xgboost", "lightgbm", "catboost", "torch"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

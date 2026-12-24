@@ -3,8 +3,8 @@
 Tracks the NBA award races (MVP, DPOY, ROY). It started as a decision-tree MVP predictor and is being rebuilt in phases:
 
 1. **Data ingestion** (done): live and historical stats from the NBA's stats API
-2. **Models** (next): one per award, trained on the new data
-3. **Live tracker**
+2. **Models** (done): one per award, trained on the new data
+3. **Live tracker** (next)
 
 ## Setup
 
@@ -15,7 +15,8 @@ uv sync                     # add --extra notebooks for Jupyter and the ML libra
 uv run awards backfill      # once: every season since 1990-91, several minutes
 uv run awards votes         # once a year: award votes from saved pages
 uv run awards build         # after backfill or votes: the table models train on
-uv run awards refresh       # any time: update the current season and that table
+uv run awards refresh       # any time: update the current season, that table and the predictions
+uv run awards predict       # rank the current MVP, DPOY and ROY races
 uv run awards status        # what is stored
 uv run pytest
 ```
@@ -57,6 +58,16 @@ pool = features.candidates("mvp")            # also includes the live season
 - Missing values are real gaps (defended shots before 2014, hustle before 2017) and are left empty.
 - Split train and test by season, never at random: players in a season compete for the same votes.
 
+### Models
+
+The final model is a linear model that predicts each candidate's share of the vote. On unseen seasons it tied with the best of XGBoost, LightGBM, CatBoost, a random forest and two neural networks, so the simplest one was kept. A transformer came closest and is worth rechecking against this season's votes.
+
+- `notebooks/01_baselines.ipynb`: the data split and how far one stat gets you
+- `notebooks/02_model_comparison.ipynb`: all models compared, and the choice
+- `notebooks/03_final_model.ipynb`: what drives the predictions, and the current races
+
+`scripts/compare_models.py` reruns the comparison (needs `--extra modeling`); its results are in `reports/`.
+
 ### Source tables
 
 ```python
@@ -71,9 +82,10 @@ live = store.read("player_seasons", 2027)    # one season
 ## Layout
 
 ```
-src/awards_tracker/   config, client, datasets, store, ingest, votes, features, cli
+src/awards_tracker/   config, client, datasets, store, ingest, votes, features,
+                      models, evaluation, predict, cli
 tests/
-notebooks/            the original MVP models; archive/ holds old preprocessing
+notebooks/            model notebooks 01-03, the original MVP models; archive/ holds old preprocessing
 data/legacy/          Basketball-Reference CSVs those notebooks use
 scripts/legacy_bbref_scrapers/   retired Selenium scrapers
 ```

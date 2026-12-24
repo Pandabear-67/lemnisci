@@ -55,6 +55,24 @@ def test_votes_are_never_features(table):
     assert not set(features.feature_columns(df)) & {*features.TARGETS, *features.IDS}
 
 
+def test_features_do_not_depend_on_how_much_of_the_season_is_played():
+    votes = pd.DataFrame([(2001, a, 1, 1, 90.0, 0.9) for a in features.AWARDS],
+                         columns=["season", "award", "rank", "player_id", "points_won", "share"])
+    full, half = _tables(), _tables()
+    half["player_seasons"][["gp", "min", *features.PER_GAME]] /= 2
+    half["standings"][["wins", "losses"]] //= 2
+    for name in ("player_defended_shots", "player_hustle"):
+        totals = ["gp", "d_fga"] if "shots" in name else ["gp", *features.HUSTLE]
+        half[name] = half[name].astype({c: float for c in totals})
+        half[name][totals] /= 2
+    # Leave out 15-19 minute games: the rule allows two of them however long the season.
+    half["player_games"] = half["player_games"].query("min >= 20 or min < 15")
+    full["player_games"] = pd.concat([half["player_games"]] * 2)
+    a, b = features.assemble(full, votes), features.assemble(half, votes)
+    columns = features.feature_columns(a)
+    pd.testing.assert_frame_equal(a[columns], b[columns])
+
+
 def test_cleaning(table):
     assert pd.isna(table.loc[(2001, 1), "fg3_pct"])  # no attempts
     assert table.loc[(2001, 1), "qualifying_games"] == 3  # one full, two of three near

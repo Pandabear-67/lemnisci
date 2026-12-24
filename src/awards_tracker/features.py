@@ -14,6 +14,8 @@ from . import config, store
 
 AWARDS = ("mvp", "dpoy", "roy")
 IDS = ["season", "player_id", "player_name", "team_id", "team_abbreviation"]
+# Running totals that grow through the season: useful to show, never to train on.
+COUNTS = ["gp", "team_games", "qualifying_games"]
 TARGETS = [f"{a}_{t}" for a in AWARDS for t in ("share", "points_pct", "rank")]
 
 PER_GAME = [
@@ -170,6 +172,7 @@ def assemble(tables: dict[str, pd.DataFrame], votes: pd.DataFrame) -> pd.DataFra
 
     # Traded players can pass 1: their teams' schedules overlap.
     df["games_share"] = (df["gp"] / df["team_games"]).clip(upper=1)
+    df["qualifying_share"] = (df["qualifying_games"] / df["team_games"]).clip(upper=1)
     df["def_rating_vs_team"] = df["def_rating"] - df["team_def_rating"]
 
     # No votes means 0 in a season that was voted on, unknown in one that was not.
@@ -193,8 +196,8 @@ def build() -> pd.DataFrame:
 
 
 def feature_columns(df: pd.DataFrame) -> list[str]:
-    """Columns a model may use: everything but identifiers and voting results."""
-    return [c for c in df.columns if c not in IDS and c not in TARGETS]
+    """Columns a model may use: no identifiers, season totals or voting results."""
+    return [c for c in df.columns if c not in {*IDS, *COUNTS, *TARGETS}]
 
 
 def candidates(award: str, df: pd.DataFrame | None = None) -> pd.DataFrame:
