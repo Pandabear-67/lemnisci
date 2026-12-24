@@ -21,7 +21,6 @@ const COLORS = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"]; // check
 const DAY = 864e5;
 
 const $ = (id) => document.getElementById(id);
-const pct = (x) => (x * 100).toFixed(1) + "%";
 const teamName = (code) => TEAMS[code]?.[0] ?? code;
 const parseDay = (text) => new Date(text + "T12:00:00");
 const shortDay = (date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -72,7 +71,7 @@ function details(player, award) {
   const body = el("div", "body",
     el("h3", "", player.name),
     el("div", "sub", el("span", "", teamName(player.team)),
-      el("span", "", el("b", "", pct(player.share)), " of the vote"), movement(player, award)),
+      el("b", "", player.label), movement(player, award)),
     stats);
   if (player.reasons.length) {
     body.append(el("p", "helped", "Helped most by ", el("b", "", player.reasons.map((r) => r.label.toLowerCase()).join(", "))));
@@ -142,14 +141,14 @@ function hero(data) {
     el("p", "kicker", "Leading the MVP race"),
     el("h1", leader.name.split(/[\s-]/).some((word) => word.length > 11) ? "long" : "", leader.name),
     el("p", "line", `${stat("PPG")} points, ${stat("RPG")} rebounds and ${stat("APG")} assists a game for the ${teamName(leader.team)}. ` +
-      `Predicted to get ${pct(leader.share)} of the vote${leader.share >= award.max_share - 0.0005 ? ", the most any player can get" : ""}.`),
+      `${leader.label}, ahead of ${award.players[1].name}.`),
     el("div", "buttons", button("See the top five", "#mvp", "btn"), button("How much to trust it", "#trust", "btn alt"))));
 }
 
 function row(key, award) {
   const cards = award.players.map((player) => {
     const poster = photo(player);
-    poster.append(el("span", "num", String(player.rank)), el("span", "share", pct(player.share)));
+    poster.append(el("span", "num", String(player.rank)), el("span", "label", player.label));
     const card = el("button", "card", poster,
       el("div", "meta", el("div", "name", player.name),
         el("div", "sub", el("span", "", teamName(player.team)), movement(player, award))));
@@ -158,7 +157,7 @@ function row(key, award) {
     return el("li", "", card);
   });
   const section = el("section", "row",
-    el("div", "row-head", el("h2", "", `Top 5 for ${AWARDS[key].short}`), el("p", "", `${AWARDS[key].name}, by predicted share of the vote`)),
+    el("div", "row-head", el("h2", "", `Top 5 for ${AWARDS[key].short}`), el("p", "", AWARDS[key].name)),
     el("ol", "posters", ...cards));
   section.id = key;
   return section;
@@ -178,7 +177,7 @@ function why(award) {
 function chartTable(award) {
   const head = el("tr", "", el("th", "", "Games through"), ...award.players.map((p) => el("th", "", p.name)));
   const rows = award.history.map((week) => el("tr", "", el("td", "", shortDay(parseDay(week.date))),
-    ...week.shares.map((s) => el("td", "", s == null ? "–" : pct(s)))));
+    ...week.ranks.map((rank) => el("td", "", rank == null ? "–" : String(rank)))));
   $("chart-table").replaceChildren(el("table", "", el("thead", "", head), el("tbody", "", ...rows)));
 }
 
@@ -188,47 +187,39 @@ function chart(award) {
   const first = weeks[0].time, last = weeks.at(-1).time;
   const end = Math.max(last, first + 28 * DAY); // leave room to grow in the first weeks
   const small = width < 520;
-  const label = (p) => (small ? p.name.split(" ").slice(1).join(" ") : p.name) + " " + (p.share * 100).toFixed(small ? 0 : 1) + "%";
-  const room = Math.max(...award.players.map((p) => label(p).length)) * 7.8 + 42;
-  const pad = { top: 14, right: room, bottom: 30, left: 42 };
-  const top = Math.ceil(Math.max(...weeks.flatMap((w) => w.shares)) * 10 + 0.3) / 10;
+  const label = (p) => (small ? p.name.split(" ").slice(1).join(" ") : p.name);
+  const room = Math.max(...award.players.map((p) => label(p).length)) * 7.8 + 28;
+  const pad = { top: 22, right: room, bottom: 48, left: 42 };
+  const worst = Math.max(...weeks.flatMap((w) => w.ranks));
+  const lowest = Math.min(10, Math.max(5, worst)); // anyone below 10th sits on the last line
   const x = (time) => pad.left + 10 + ((time - first) / (end - first)) * (width - pad.left - pad.right - 10);
-  const y = (share) => height - pad.bottom - (share / top) * (height - pad.top - pad.bottom);
-  const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Predicted vote share by week. The table below has the same numbers." });
+  const y = (rank) => pad.top + ((Math.min(rank, lowest) - 1) / (lowest - 1)) * (height - pad.top - pad.bottom);
+  const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "Rank by week. The table below has the same numbers." });
 
-  for (let share = 0; share <= top + 1e-9; share += 0.1) {
-    root.append(svg("line", { x1: pad.left, x2: width - pad.right, y1: y(share), y2: y(share), stroke: share ? "#333" : "#666" }),
-      svg("text", { x: pad.left - 8, y: y(share) + 4, "text-anchor": "end" }, Math.round(share * 100) + "%"));
+  for (let rank = 1; rank <= lowest; rank++) {
+    root.append(svg("line", { x1: pad.left, x2: width - pad.right, y1: y(rank), y2: y(rank), stroke: "#333" }),
+      svg("text", { x: pad.left - 10, y: y(rank) + 4, "text-anchor": "end" }, rank + (rank === 10 && worst > 10 ? "+" : ordinal(rank))));
   }
   const every = Math.ceil(weeks.length / (small ? 3 : 6));
   weeks.forEach((w, i) => {
-    if ((weeks.length - 1 - i) % every === 0) root.append(svg("text", { x: x(w.time), y: height - 8, "text-anchor": "middle" }, shortDay(new Date(w.time))));
+    if ((weeks.length - 1 - i) % every === 0) root.append(svg("text", { x: x(w.time), y: height - 10, "text-anchor": "middle" }, shortDay(new Date(w.time))));
   });
   const hair = svg("line", { y1: pad.top, y2: height - pad.bottom, stroke: "#888", visibility: "hidden" });
   root.append(hair);
 
-  // Spread the end labels so that close shares stay readable.
-  const labels = award.players.map((p, i) => ({ p, i, at: y(p.share) }));
-  for (let i = 1; i < labels.length; i++) labels[i].at = Math.max(labels[i].at, labels[i - 1].at + 20);
-  const floor = height - pad.bottom;
-  for (let i = labels.length - 1, limit = floor; i >= 0; i--, limit -= 20) labels[i].at = Math.min(labels[i].at, limit);
-
   award.players.forEach((player, i) => {
     let path = "", pen = "M";
     weeks.forEach((w) => {
-      if (w.shares[i] == null) { pen = "M"; return; }
-      path += `${pen}${x(w.time)},${y(w.shares[i])}`;
+      if (w.ranks[i] == null) { pen = "M"; return; }
+      path += `${pen}${x(w.time)},${y(w.ranks[i])}`;
       pen = "L";
     });
-    root.append(svg("path", { d: path, fill: "none", stroke: COLORS[i], "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    root.append(svg("path", { d: path, fill: "none", stroke: COLORS[i], "stroke-width": 3, "stroke-linejoin": "round" }));
   });
-  for (const { p, i, at } of [...labels].reverse()) {
-    const right = x(last);
-    root.append(svg("path", { d: `M${right + 8},${y(p.share)}L${right + 20},${at}`, stroke: "#777", fill: "none" }),
-      svg("circle", { cx: right, cy: y(p.share), r: 5, fill: COLORS[i], stroke: "#161514", "stroke-width": 2 }),
-      svg("circle", { cx: right + 28, cy: at, r: 4, fill: COLORS[i] }),
-      svg("text", { x: right + 37, y: at + 5, class: "label" }, label(p)));
-  }
+  award.players.forEach((player, i) => {
+    root.append(svg("circle", { cx: x(last), cy: y(player.rank), r: 6, fill: COLORS[i], stroke: "#161514", "stroke-width": 2 }),
+      svg("text", { x: x(last) + 14, y: y(player.rank) + 5, class: "label" }, label(player)));
+  });
 
   const tip = el("div", "tip");
   tip.hidden = true;
@@ -238,10 +229,11 @@ function chart(award) {
     hair.setAttribute("x1", x(week.time));
     hair.setAttribute("x2", x(week.time));
     hair.setAttribute("visibility", "visible");
-    tip.replaceChildren(el("p", "", "Games through " + shortDay(new Date(week.time))), el("ul", "", ...award.players.map((p, i) => {
+    const order = award.players.map((p, i) => ({ p, i, rank: week.ranks[i] })).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+    tip.replaceChildren(el("p", "", "Games through " + shortDay(new Date(week.time))), el("ul", "", ...order.map(({ p, i, rank }) => {
       const key = el("i");
       key.style.background = COLORS[i];
-      return el("li", "", key, el("b", "", week.shares[i] == null ? "–" : pct(week.shares[i])), p.name);
+      return el("li", "", key, el("b", "", rank == null ? "–" : rank + ordinal(rank)), p.name);
     })));
     tip.hidden = false;
     const beside = x(week.time) + 14;
@@ -250,7 +242,7 @@ function chart(award) {
   root.addEventListener("pointerleave", () => { tip.hidden = true; hair.setAttribute("visibility", "hidden"); });
   box.replaceChildren(root, tip);
   $("chart-note").textContent = weeks.length > 1
-    ? "Predicted share of the vote after each Sunday update."
+    ? "Each player's rank after every Sunday update."
     : "This is the first weekly ranking. The lines start with the next Sunday update.";
 }
 

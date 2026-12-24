@@ -58,7 +58,7 @@ h3 { font-size: 19px; }
 .card .photo img { height: 84%; }
 .card .photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(#0000, #000d); }
 .card .num { position: absolute; z-index: 1; left: 0; top: 0; min-width: 52px; padding: 9px 12px 10px; border-radius: 0 0 14px; background: var(--accent); color: #0b0b0b; font: 850 28px/1 var(--body); font-stretch: 118%; text-align: center; }
-.card .share { position: absolute; z-index: 1; left: 14px; bottom: 12px; font: 800 28px/1 var(--body); font-stretch: 112%; }
+.card .label { position: absolute; z-index: 1; left: 14px; right: 10px; bottom: 13px; font: 800 clamp(15px, 1.45vw, 20px)/1.15 var(--body); font-stretch: 108%; }
 .card .meta { padding: 11px 2px 0; }
 .card .name { font-weight: 700; line-height: 1.25; }
 .card .sub { font-size: 14px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 0 10px; }

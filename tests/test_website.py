@@ -1,3 +1,5 @@
+from datetime import date
+
 import pandas as pd
 import pytest
 import requests
@@ -33,3 +35,15 @@ def test_a_failed_photo_does_not_stop_the_update(monkeypatch, tmp_path):
     monkeypatch.setattr(requests, "get", get)
     website.save_photos([1, 2, 3])
     assert sorted(p.name for p in tmp_path.iterdir()) == ["1.png", "3.png"]
+
+
+@pytest.mark.parametrize("share, day, expected", [
+    (0.94, date(2026, 12, 22), "Early favorite"),
+    (0.94, date(2027, 3, 14), "Early favorite"),
+    (0.94, date(2027, 3, 15), "Clear favorite"),
+    (0.38, date(2026, 12, 22), "Strong contender"),
+    (0.05, date(2027, 4, 1), "Contender"),
+    (0.0, date(2027, 4, 1), "Long shot"),
+])
+def test_labels(share, day, expected):
+    assert website.label(share, day) == expected

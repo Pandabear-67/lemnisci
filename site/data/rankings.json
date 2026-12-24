@@ -4,16 +4,14 @@
  "published": "2026-12-23",
  "awards": {
   "mvp": {
-   "max_share": 0.3846,
    "players": [
     {
      "id": 1641705,
      "name": "Victor Wembanyama",
      "team": "SAS",
      "rank": 1,
-     "share": 0.3846,
+     "label": "Early favorite",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -64,9 +62,8 @@
      "name": "Luka Dončić",
      "team": "LAL",
      "rank": 2,
-     "share": 0.2692,
+     "label": "Contender",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -117,9 +114,8 @@
      "name": "Giannis Antetokounmpo",
      "team": "MIA",
      "rank": 3,
-     "share": 0.0514,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -170,9 +166,8 @@
      "name": "Jayson Tatum",
      "team": "BOS",
      "rank": 4,
-     "share": 0.0447,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -223,9 +218,8 @@
      "name": "Cooper Flagg",
      "team": "DAL",
      "rank": 5,
-     "share": 0.0386,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -275,12 +269,12 @@
    "history": [
     {
      "date": "2026-12-22",
-     "shares": [
-      0.3846,
-      0.2692,
-      0.0514,
-      0.0447,
-      0.0386
+     "ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
      ]
     }
    ],
@@ -347,16 +341,14 @@
    ]
   },
   "dpoy": {
-   "max_share": 0.5556,
    "players": [
     {
      "id": 1641705,
      "name": "Victor Wembanyama",
      "team": "SAS",
      "rank": 1,
-     "share": 0.5556,
+     "label": "Early favorite",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -407,9 +399,8 @@
      "name": "Dyson Daniels",
      "team": "ATL",
      "rank": 2,
-     "share": 0.2058,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -460,9 +451,8 @@
      "name": "Walker Kessler",
      "team": "LAL",
      "rank": 3,
-     "share": 0.0522,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -513,9 +503,8 @@
      "name": "Ausar Thompson",
      "team": "DET",
      "rank": 4,
-     "share": 0.0196,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -566,9 +555,8 @@
      "name": "Cooper Flagg",
      "team": "DAL",
      "rank": 5,
-     "share": 0.0165,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -618,12 +606,12 @@
    "history": [
     {
      "date": "2026-12-22",
-     "shares": [
-      0.5556,
-      0.2058,
-      0.0522,
-      0.0196,
-      0.0165
+     "ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
      ]
     }
    ],
@@ -690,16 +678,14 @@
    ]
   },
   "roy": {
-   "max_share": 0.5556,
    "players": [
     {
      "id": 1643411,
      "name": "Darius Acuff Jr.",
      "team": "SAC",
      "rank": 1,
-     "share": 0.377,
+     "label": "Strong contender",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -750,9 +736,8 @@
      "name": "Cameron Boozer",
      "team": "MEM",
      "rank": 2,
-     "share": 0.2599,
+     "label": "Strong contender",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -803,9 +788,8 @@
      "name": "Yaxel Lendeborg",
      "team": "GSW",
      "rank": 3,
-     "share": 0.1411,
+     "label": "Contender",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -856,9 +840,8 @@
      "name": "AJ Dybantsa",
      "team": "WAS",
      "rank": 4,
-     "share": 0.0808,
+     "label": "Contender",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -909,9 +892,8 @@
      "name": "Caleb Wilson",
      "team": "CHI",
      "rank": 5,
-     "share": 0.0411,
+     "label": "Long shot",
      "previous_rank": null,
-     "previous_share": null,
      "can_reach_65": true,
      "stats": [
       {
@@ -961,12 +943,12 @@
    "history": [
     {
      "date": "2026-12-22",
-     "shares": [
-      0.377,
-      0.2599,
-      0.1411,
-      0.0808,
-      0.0411
+     "ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
      ]
     }
    ],

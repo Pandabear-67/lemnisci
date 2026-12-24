@@ -2,6 +2,7 @@
 
 import json
 import logging
+from datetime import date
 
 import pandas as pd
 import requests
@@ -12,6 +13,11 @@ log = logging.getLogger(__name__)
 
 TOP = 5
 HEADSHOT = "https://cdn.nba.com/headshots/nba/latest/1040x760/{}.png"
+
+# The model's share of the vote, in words. In 60 races replayed with full-season
+# stats (2007-2026), players above 50% won 15 of 17 times, 20-50% about half the
+# time, 5-20% about 1 in 10, and below 5% (top ten only) about 1 in 80.
+LABELS = [(0.5, "Clear favorite"), (0.2, "Strong contender"), (0.05, "Contender"), (0, "Long shot")]
 
 # From a one-off check of 20 past seasons: how our ranking on Christmas Day turned out.
 CHRISTMAS = {
@@ -91,6 +97,13 @@ REASONS = {
 THEME = {stat: label for label, (_, stats) in REASONS.items() for stat in stats.split()}
 
 
+def label(share: float, day: date) -> str:
+    """Describe a player's position. Big leads are less safe before mid-March."""
+    text = next(text for lowest, text in LABELS if share >= lowest)
+    early = day.month >= 10 or (day.month, day.day) < (3, 15)
+    return "Early favorite" if early and text == "Clear favorite" else text
+
+
 def by_theme(contributions: pd.DataFrame) -> pd.DataFrame:
     """Add up each player's score contributions by theme."""
     themes = [THEME[c.removesuffix("_z")] for c in contributions.columns]
@@ -99,13 +112,16 @@ def by_theme(contributions: pd.DataFrame) -> pd.DataFrame:
 
 def _movement(row) -> dict:
     if pd.isna(row.previous_rank):
-        return {"previous_rank": None, "previous_share": None}
-    return {"previous_rank": int(row.previous_rank), "previous_share": round(row.previous_share, 4)}
+        return {"previous_rank": None}
+    return {"previous_rank": int(row.previous_rank)}
 
 
 def _award(award, ranked, live, model, history, record) -> dict:
     pool = features.candidates(award, live).set_index("player_id")
     reasons = by_theme(model.contributions(pool))
+    # Before the ballot limit: that is for matching votes, not for comparing players.
+    shares = pd.Series(model.shares(pool), index=pool.index)
+    day = date.fromisoformat(ranked["date"].iloc[0])
     players = []
     for row in ranked.head(TOP).itertuples():
         stats = pool.loc[row.player_id]
@@ -116,7 +132,7 @@ def _award(award, ranked, live, model, history, record) -> dict:
         best = [label for label, detail in evidence.items() if detail][:3]
         players.append({
             "id": row.player_id, "name": row.player_name, "team": row.team_abbreviation,
-            "rank": row.rank, "share": round(row.vote_share, 4), **_movement(row),
+            "rank": row.rank, "label": label(shares[row.player_id], day), **_movement(row),
             "can_reach_65": bool(row.can_reach_65),
             "stats": [{"label": label, "value": show(stats)} for label, show in STATS[award]],
             "reasons": [{"label": label, "detail": evidence[label], "weight": round(helped[label], 3)}
@@ -125,12 +141,10 @@ def _award(award, ranked, live, model, history, record) -> dict:
     ids = [p["id"] for p in players]
     weeks = []
     for week in history:
-        shares = week[week["award"] == award].set_index("player_id")["vote_share"].reindex(ids)
+        ranks = week[week["award"] == award].set_index("player_id")["rank"].reindex(ids)
         weeks.append({"date": week["date"].iloc[0],
-                      "shares": [None if pd.isna(s) else round(s, 4) for s in shares]})
-    ballot = predict.BALLOTS[award]
-    return {"max_share": round(ballot[0] / sum(ballot), 4), "players": players,
-            "history": weeks, "christmas": CHRISTMAS[award], "record": record}
+                      "ranks": [None if pd.isna(r) else int(r) for r in ranks]})
+    return {"players": players, "history": weeks, "christmas": CHRISTMAS[award], "record": record}
 
 
 def save_photos(player_ids) -> None:
