@@ -6,3 +6,6 @@ __pycache__/
 
 # All data stays local; see README for how it is built
 /data/
+
+# Old drafts, kept on this PC only
+/notebooks/archive/

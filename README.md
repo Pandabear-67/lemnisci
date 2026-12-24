@@ -1,10 +1,10 @@
 # NBA Awards Tracker
 
-Tracks the NBA award races (MVP, DPOY, ROY). It started as a decision-tree MVP predictor and is being rebuilt in phases:
+Predicts the NBA award races (MVP, DPOY, ROY) and updates them every Sunday.
 
-1. **Data ingestion** (done): live and historical stats from the NBA's stats API
-2. **Models** (done): one per award, trained on the new data
-3. **Live tracker** (next)
+1. **Data:** live and historical stats from the NBA's stats API
+2. **Models:** one per award, trained on every vote since 1997
+3. **Website:** Award Watch, in `site/`, shows the top five for each award
 
 ## Setup
 
@@ -110,17 +110,20 @@ live = store.read("player_seasons", 2027)    # one season
 
 ```
 src/awards_tracker/   config, client, datasets, store, ingest, votes, features,
-                      models, evaluation, predict, weekly, cli
-models/               the saved model
+                      models, evaluation, predict, weekly, website, cli
+site/                 the website
+models/               the saved model and its track record
+notebooks/            01-03 build the current model; MVP_Model and model_training are the original
+scripts/              the model comparison and the Sunday schedule
+reports/              results of the model comparison
 tests/
-notebooks/            model notebooks 01-03, the original MVP models; archive/ holds old preprocessing
-data/legacy/          Basketball-Reference CSVs those notebooks use
-scripts/legacy_bbref_scrapers/   retired Selenium scrapers
 ```
 
 ## The original MVP model
 
 **Tech used:** Scikit-learn, Pandas, Selenium, BeautifulSoup
+
+Its notebooks are kept for reference. The CSV files they read are not in the repository.
 
 The model is trained on player and team stats starting from the 1990 season. Why 1990? I wanted to consider data that would be from the "Modern Era" of basketball to help capture trends in an evolving game. Player stats like point per game (ppg), assists per game (apg), rebounds per game (RBG) and advanced stats like VORP played a major role in helping to predict the MVP. The model, after updates from the final day of the 2023-2024 season, predicted Nikola Jokic as the MVP which aligns with the official NBA MVP Ladder as well as other highly credible MVP award trackers. 
 
