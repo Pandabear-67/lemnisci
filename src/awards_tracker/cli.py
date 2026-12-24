@@ -1,15 +1,19 @@
-"""Command line entry point: `awards backfill | refresh | votes | build | predict | status`."""
+"""Command line entry point: `awards backfill | refresh | votes | build | train | predict | weekly | status`."""
 
 import argparse
 import logging
 import sys
+from pathlib import Path
 
-from . import config, features, ingest, predict, store, votes
+import pandas as pd
+
+from . import config, features, ingest, predict, store, votes, weekly
 from .client import FetchError
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="awards", description=__doc__)
+    parser.add_argument("--log", type=Path, help="write output to this file instead of the screen")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("backfill", help="download finished seasons (skips stored ones)")
@@ -23,13 +27,19 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("votes", help="rebuild award_votes.csv from saved award pages")
     sub.add_parser("build", help="rebuild the feature table models use")
+    sub.add_parser("train", help="once a year: refit and save the model")
     sub.add_parser("predict", help="rank the current award races")
+    p = sub.add_parser("weekly", help="refresh, then publish this week's ranking")
+    p.add_argument("--force", action="store_true", help="publish again even if this week is done")
     sub.add_parser("status", help="show what is stored")
 
     args = parser.parse_args(argv)
-    if hasattr(sys.stdout, "reconfigure"):
+    if args.log:
+        args.log.parent.mkdir(parents=True, exist_ok=True)
+        sys.stdout = sys.stderr = args.log.open("a", encoding="utf-8", buffering=1)
+    elif hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes cannot print 'Dončić' otherwise
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
     try:
         if args.command == "backfill":
             count = ingest.backfill(args.first, args.last, args.force)
@@ -46,6 +56,12 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build":
             df = features.build()
             print(f"Wrote {len(df)} rows, {len(features.feature_columns(df))} features")
+        elif args.command == "train":
+            print(f"Saved the model, trained on votes through {predict.train()}")
+        elif args.command == "weekly":
+            result = weekly.run(force=args.force)
+            if result is not None:
+                show(result)
         elif args.command == "predict":
             show(predict.run())
         else:
@@ -56,12 +72,24 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def movement(row) -> str:
+    """'+2' for two places up, 'new' if not ranked last week, blank without a last week."""
+    if not hasattr(row, "previous_rank") or row.no_history:
+        return ""
+    if pd.isna(row.previous_rank):
+        return "new"
+    change = int(row.previous_rank) - row.rank
+    return f"{change:+d}" if change else "="
+
+
 def show(result) -> None:
+    if "previous_rank" in result:
+        result = result.assign(no_history=result["previous_rank"].isna().all())
     for award, rows in result.groupby("award", sort=False):
         print(f"\n{award.upper()} race, games through {rows['date'].iloc[0]}")
         for row in rows.head(10).itertuples():
             warning = "" if row.can_reach_65 else "  (cannot reach 65 games)"
-            print(f"{row.rank:3} {row.player_name:26} {row.team_abbreviation} {row.vote_share:6.1%}{warning}")
+            print(f"{row.rank:3} {movement(row):4} {row.player_name:26} {row.team_abbreviation} {row.vote_share:6.1%}{warning}")
 
 
 def status() -> None:

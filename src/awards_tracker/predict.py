@@ -1,8 +1,10 @@
-"""The chosen model, fitted on every voted season, applied to the live one.
+"""The chosen model: trained once a year, then only loaded to rank the live season.
 
 See notebooks/02_model_comparison.ipynb for why it is the linear model and
 where these settings come from.
 """
+
+import json
 
 import numpy as np
 import pandas as pd
@@ -24,6 +26,23 @@ REQUIRED_GAMES = 65  # MVP and DPOY only, since 2023-24
 def fit(award: str, df: pd.DataFrame) -> Linear:
     past = features.training(award, df)
     return Linear(award, **SETTINGS[award]).fit(past, past[f"{award}_points_pct"])
+
+
+def train() -> int:
+    """Fit on every voted season and save. Run once a year, after new votes are added."""
+    df = pd.read_parquet(config.FEATURES)
+    models = {award: fit(award, df).to_dict() for award in features.AWARDS}
+    through = int(features.training("mvp", df)["season"].max())
+    text = json.dumps({"trained_through": through, "models": models}, indent=1)
+    store.replace(config.MODEL, lambda p: p.write_text(text, encoding="utf-8"))
+    return through
+
+
+def load() -> dict[str, Linear]:
+    if not config.MODEL.exists():
+        raise FileNotFoundError(f"No saved model at {config.MODEL}; run `awards train`")
+    saved = json.loads(config.MODEL.read_text(encoding="utf-8"))
+    return {award: Linear.from_dict(model) for award, model in saved["models"].items()}
 
 
 def limit_to_ballot(shares: np.ndarray, ballot: tuple[int, ...]) -> np.ndarray:
@@ -49,13 +68,12 @@ def limit_to_ballot(shares: np.ndarray, ballot: tuple[int, ...]) -> np.ndarray:
     return out
 
 
-def predict(award: str, df: pd.DataFrame, model: Linear | None = None) -> pd.DataFrame:
+def predict(award: str, df: pd.DataFrame, model: Linear) -> pd.DataFrame:
     """Rank the latest season's candidates by predicted share of the vote.
 
     `can_reach_65` is a warning, not a filter: our count of qualifying games is
     close to the league's but not official.
     """
-    model = model or fit(award, df)
     live = features.candidates(award, df[df["season"] == df["season"].max()])
     remaining = (SEASON_GAMES - live["team_games"]).clip(lower=0)
     out = live[["season", "player_id", "player_name", "team_abbreviation", "gp"]].assign(
@@ -70,10 +88,11 @@ def predict(award: str, df: pd.DataFrame, model: Linear | None = None) -> pd.Dat
 
 def run() -> pd.DataFrame:
     """Predict all three awards and save the result under the data's date."""
+    models = load()
     df = pd.read_parquet(config.FEATURES)
     season = int(df["season"].max())
     day = store.read("player_games", season)["game_date"].max().date().isoformat()
-    result = pd.concat([predict(a, df) for a in features.AWARDS], ignore_index=True)
+    result = pd.concat([predict(a, df, models[a]) for a in features.AWARDS], ignore_index=True)
     result.insert(0, "date", day)
     store.replace(config.PREDICTIONS / str(season) / f"{day}.parquet",
                   lambda p: result.to_parquet(p, index=False))

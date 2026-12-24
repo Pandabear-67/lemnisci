@@ -17,6 +17,7 @@ uv run awards votes         # once a year: award votes from saved pages
 uv run awards build         # after backfill or votes: the table models train on
 uv run awards refresh       # any time: update the current season, that table and the predictions
 uv run awards predict       # rank the current MVP, DPOY and ROY races
+uv run awards weekly        # refresh, then publish this week's ranking with movement
 uv run awards status        # what is stored
 uv run pytest
 ```
@@ -68,6 +69,24 @@ The final model is a linear model that predicts each candidate's share of the vo
 
 `scripts/compare_models.py` reruns the comparison (needs `--extra modeling`); its results are in `reports/`.
 
+### Weekly ranking
+
+The model is not retrained during the season. It is saved in `models/linear.json`, and each week it ranks players on their season so far.
+
+`scripts/schedule_weekly.ps1` registers a Windows task that runs `awards weekly` every Sunday at 9:00, retries every two hours if NBA.com is down, and catches up if the PC was off:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts/schedule_weekly.ps1
+```
+
+Rankings are saved in `data/rankings/<season>/`, one file a week, with each player's rank and share from the week before. The log is `data/logs/weekly.log`.
+
+### Once a year, after the awards are announced
+
+1. `awards refresh --force`, for the final stats
+2. Save the season's awards page in `data/raw/basketball_reference/mvp_votes/<season>.html`, then `awards votes`
+3. `awards build`, then `awards train`
+
 ### Source tables
 
 ```python
@@ -83,7 +102,8 @@ live = store.read("player_seasons", 2027)    # one season
 
 ```
 src/awards_tracker/   config, client, datasets, store, ingest, votes, features,
-                      models, evaluation, predict, cli
+                      models, evaluation, predict, weekly, cli
+models/               the saved model
 tests/
 notebooks/            model notebooks 01-03, the original MVP models; archive/ holds old preprocessing
 data/legacy/          Basketball-Reference CSVs those notebooks use

@@ -100,6 +100,20 @@ class Linear(Scaled):
     def predict(self, df):
         return self.scale(df) @ self.weights
 
+    def to_dict(self) -> dict:
+        return {"award": self.award, "features": self.features, "params": self.params,
+                "columns": self.columns, "mean": self.mean.tolist(), "std": self.std.tolist(),
+                "weights": self.weights.tolist()}
+
+    @classmethod
+    def from_dict(cls, saved: dict) -> "Linear":
+        model = cls(saved["award"], saved["features"], **saved["params"])
+        model.columns = saved["columns"]
+        model.mean = pd.Series(saved["mean"], index=model.columns)
+        model.std = pd.Series(saved["std"], index=model.columns)
+        model.weights = np.array(saved["weights"])
+        return model
+
     def shares(self, df):
         """Predicted share of the vote; sums to 1 within each season."""
         return softmax_by_group(self.predict(df), _season_codes(df))
